@@ -25,18 +25,18 @@ export function Segmented<T extends string>({
     0,
   );
   return (
-    <div className={`no-scrollbar overflow-x-auto rounded-full ${className}`}>
+    <div className={`no-scrollbar overflow-x-auto rounded-2xl ${className}`}>
       <div
         role="tablist"
         aria-label={label}
-        className="glass relative grid min-w-full w-max rounded-full p-1"
+        className="glass relative grid min-w-full w-max rounded-2xl p-1"
         style={{
           gridTemplateColumns: `repeat(${options.length}, minmax(5rem, 1fr))`,
         }}
       >
         <span
           aria-hidden="true"
-          className="absolute inset-y-1 left-1 rounded-full bg-brand-600 shadow-md shadow-brand-600/30 transition-transform duration-300 ease-out-soft"
+          className="absolute inset-y-1 left-1 rounded-xl bg-brand-600 shadow-cut-sm transition-transform duration-300 ease-out-soft"
           style={{
             width: `calc((100% - 0.5rem) / ${options.length})`,
             transform: `translateX(${index * 100}%)`,
@@ -58,7 +58,7 @@ export function Segmented<T extends string>({
                 behavior: "smooth",
               });
             }}
-            className={`relative flex min-h-11 items-center justify-center gap-1 rounded-full px-0.5 text-[13px] leading-tight font-semibold transition-colors md:px-1 md:text-sm duration-300 ${
+            className={`relative flex min-h-11 items-center justify-center gap-1 rounded-xl px-0.5 text-[13px] leading-tight font-semibold transition-colors md:px-1 md:text-sm duration-300 ${
               value === option.value ? "text-white" : "text-soft hover:text-ink"
             }`}
           >

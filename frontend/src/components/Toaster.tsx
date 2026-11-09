@@ -13,7 +13,7 @@ export function Toaster() {
       {toasts.map((item) => (
         <div
           key={item.id}
-          className={`rounded-full border border-line bg-ink px-4 py-2 text-sm font-medium text-canvas shadow-xl ${
+          className={`rounded-xl bg-ink px-4 py-2 text-sm font-semibold text-canvas shadow-cut tilt-l ${
             item.leaving ? "animate-toast-out" : "animate-toast-in"
           }`}
         >

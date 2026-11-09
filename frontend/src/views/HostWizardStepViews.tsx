@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { CategoryIcon } from "@/components/CategoryIcon";
 import { Chip } from "@/components/Chip";
 import { CoverPicker } from "@/components/CoverPicker";
 import { Cover } from "@/components/Cover";
@@ -84,8 +85,11 @@ export function StepType({ form, patch, errors }: StepProps) {
                   : "border-line bg-surface/50 hover:bg-surface-hi"
               }`}
             >
-              <span className="text-4xl drop-shadow" aria-hidden="true">
-                {CATEGORY_META[category].emoji}
+              <span
+                className={`inline-flex h-14 w-14 items-center justify-center rounded-2xl text-ink shadow-cut-sm tilt-l ${CATEGORY_META[category].gradient}`}
+                aria-hidden="true"
+              >
+                <CategoryIcon category={category} className="h-7 w-7" />
               </span>
               <span className="mt-1 font-bold text-ink">
                 {CATEGORY_META[category].label}

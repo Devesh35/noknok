@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { CategoryIcon } from "@/components/CategoryIcon";
 import { useRouter } from "next/navigation";
 import { useEffect, useState, type FormEvent } from "react";
 import { createQuickPlan, useMe } from "@/api";
@@ -145,7 +146,7 @@ function QuickForm({ defaultCity }: { defaultCity: City }) {
         </h1>
       </div>
 
-      <div className="glass-card space-y-5 rounded-[2rem] p-4 md:p-6">
+      <div className="glass-card space-y-5 rounded-3xl p-4 md:p-6">
         <Input
           label="What?"
           value={title}
@@ -165,7 +166,7 @@ function QuickForm({ defaultCity }: { defaultCity: City }) {
                   setSubcategory("");
                 }}
               >
-                <span aria-hidden="true">{CATEGORY_META[option].emoji}</span>
+                <CategoryIcon category={option} className="h-4 w-4" />
                 {CATEGORY_META[option].label}
               </Chip>
             ))}
@@ -285,7 +286,7 @@ function QuickForm({ defaultCity }: { defaultCity: City }) {
 
       {/* Sticky on phones so Post stays reachable; the tab bar is hidden on
           this route (AppShell). */}
-      <div className="sticky bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-30 flex gap-2 rounded-[1.75rem] max-md:glass max-md:p-2 md:static">
+      <div className="sticky bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-30 flex gap-2 rounded-3xl max-md:glass max-md:p-2 md:static">
         <Button type="button" variant="ghost" onClick={() => router.push("/host")}>
           Cancel
         </Button>
@@ -317,7 +318,7 @@ export function QuickHost() {
     return (
       <div className="mx-auto max-w-xl space-y-4 px-4 py-6">
         <Skeleton className="h-10 w-2/3" />
-        <Skeleton className="h-96 w-full rounded-[2rem]" />
+        <Skeleton className="h-96 w-full rounded-3xl" />
       </div>
     );
   }

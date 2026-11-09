@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { CategoryIcon } from "@/components/CategoryIcon";
 import { useRouter } from "next/navigation";
 import {
   useEffect,
@@ -68,7 +69,7 @@ const SECTIONS = [
 ] as const;
 type SectionId = (typeof SECTIONS)[number]["id"];
 
-const CARD = "glass-card scroll-mt-24 rounded-[1.75rem] p-5 md:p-6";
+const CARD = "glass-card scroll-mt-24 rounded-3xl p-5 md:p-6";
 const ROWS =
   "divide-y divide-line rounded-2xl border border-line bg-canvas-2/60";
 const ROW = "flex flex-wrap items-center gap-3 px-4 py-3";
@@ -173,12 +174,11 @@ function ProfileCover() {
   return (
     <div
       aria-hidden="true"
-      className="absolute inset-x-0 top-0 h-28 overflow-hidden rounded-t-[1.75rem] bg-linear-to-r from-brand-600 via-[#6d5cff] to-accent"
+      className="absolute inset-x-0 top-0 h-28 overflow-hidden rounded-t-3xl bg-brand-600"
     >
-      <span className="absolute -top-16 right-[18%] h-48 w-48 rounded-full bg-linear-to-br from-sky-300/80 to-accent/40 blur-sm" />
-      <span className="absolute top-6 right-[38%] h-24 w-24 rounded-full bg-linear-to-br from-violet-300/70 to-brand-500/30 blur-[2px]" />
-      <span className="absolute -right-10 -bottom-16 h-44 w-44 rounded-full bg-linear-to-br from-fuchsia-300/60 to-brand-500/20 blur-[2px]" />
-      <span className="absolute inset-0 bg-linear-to-t from-surface via-transparent to-transparent" />
+      <span className="absolute -top-16 right-[18%] h-48 w-48 rounded-full bg-sun shadow-cut" />
+      <span className="absolute top-6 right-[38%] h-24 w-24 rounded-full bg-rose shadow-cut" />
+      <span className="absolute -right-10 -bottom-16 h-44 w-44 rounded-full bg-mint shadow-cut" />
     </div>
   );
 }
@@ -419,7 +419,7 @@ function ProfileForm({ user }: { user: Me }) {
                 selected={interests.includes(category)}
                 onClick={() => toggleInterest(category)}
               >
-                <span aria-hidden="true">{CATEGORY_META[category].emoji}</span>
+                <CategoryIcon category={category} className="h-4 w-4" />
                 {CATEGORY_META[category].label}
               </Chip>
             ))}
@@ -512,7 +512,7 @@ export function SettingsView() {
           aria-label="Settings sections"
           className="mb-5 lg:sticky lg:top-24 lg:mb-0"
         >
-          <ul className="no-scrollbar -mx-4 flex gap-1 overflow-x-auto px-4 lg:glass-card lg:mx-0 lg:flex-col lg:rounded-[1.75rem] lg:p-2">
+          <ul className="no-scrollbar -mx-4 flex gap-1 overflow-x-auto px-4 lg:glass-card lg:mx-0 lg:flex-col lg:rounded-3xl lg:p-2">
             {SECTIONS.map(({ id, label, icon: Icon }) => {
               const current = active === id;
               return (

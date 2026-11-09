@@ -81,7 +81,7 @@ export function Sheet({ open, onClose, title, children }: SheetProps) {
   return (
     <div
       inert={!open}
-      className={`fixed inset-0 z-50 flex items-end justify-center transition-[visibility] duration-300 md:items-center ${
+      className={`fixed inset-0 z-50 flex items-end justify-center transition-[visibility] duration-300 md:items-center md:pl-[var(--shell-left,0px)] ${
         open ? "visible" : "invisible"
       }`}
     >
@@ -89,7 +89,7 @@ export function Sheet({ open, onClose, title, children }: SheetProps) {
         type="button"
         aria-label="Close"
         tabIndex={-1}
-        className={`absolute inset-0 bg-black/60 backdrop-blur-sm transition-opacity duration-300 ${
+        className={`absolute inset-0 bg-ink/50 transition-opacity duration-300 ${
           open ? "opacity-100" : "opacity-0"
         }`}
         onClick={onClose}
@@ -100,7 +100,7 @@ export function Sheet({ open, onClose, title, children }: SheetProps) {
         aria-modal="true"
         aria-label={title}
         tabIndex={-1}
-        className={`relative max-h-[90dvh] w-full overflow-y-auto rounded-t-[2rem] border border-line bg-canvas-2/95 p-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] shadow-2xl outline-none backdrop-blur-xl transition duration-300 ease-out-soft md:max-w-md md:rounded-[2rem] ${
+        className={`relative max-h-[90dvh] w-full overflow-y-auto rounded-t-3xl bg-canvas p-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] shadow-cut outline-none transition duration-300 ease-out-soft md:max-w-md md:rounded-3xl ${
           open
             ? "translate-y-0 opacity-100 md:scale-100"
             : "translate-y-full opacity-0 md:translate-y-6 md:scale-95"

@@ -41,12 +41,13 @@ function CoverArt() {
   return (
     <div
       aria-hidden="true"
-      className="absolute inset-0 overflow-hidden bg-linear-to-r from-brand-600 via-[#6d5cff] to-accent"
+      className="absolute inset-0 overflow-hidden bg-brand-600"
     >
-      <span className="absolute -top-24 right-[12%] h-72 w-72 rounded-full bg-linear-to-br from-sky-300/80 to-accent/40 blur-sm" />
-      <span className="absolute top-8 right-[34%] h-40 w-40 rounded-full bg-linear-to-br from-violet-300/70 to-brand-500/30 blur-[2px]" />
-      <span className="absolute -bottom-10 left-[30%] h-44 w-44 rounded-full bg-linear-to-br from-pink-300/70 to-location/40 blur-[2px] md:left-[40%]" />
-      <span className="absolute -right-16 -bottom-24 h-72 w-72 rounded-full bg-linear-to-br from-fuchsia-300/60 to-brand-500/20 blur-[2px]" />
+      {/* Paper discs laid on the violet sheet. */}
+      <span className="absolute -top-24 right-[12%] h-72 w-72 rounded-full bg-sun shadow-cut" />
+      <span className="absolute top-8 right-[34%] h-40 w-40 rounded-full bg-rose shadow-cut" />
+      <span className="absolute -bottom-10 left-[30%] h-44 w-44 rounded-full bg-mint shadow-cut md:left-[40%]" />
+      <span className="absolute -right-16 -bottom-24 h-72 w-72 rounded-full bg-coral shadow-cut" />
       <svg
         viewBox="0 0 1200 300"
         preserveAspectRatio="none"
@@ -54,10 +55,9 @@ function CoverArt() {
       >
         <path
           d="M0 300V160C180 110 320 120 480 150S800 230 1000 140 1200 90 1200 90V300z"
-          fill="rgb(9 10 18 / 0.78)"
+          fill="#2b1f7a"
         />
       </svg>
-      <span className="absolute inset-0 bg-linear-to-t from-canvas-2 via-transparent to-transparent" />
     </div>
   );
 }
@@ -121,7 +121,7 @@ export function UserHeader({
   const hasMenu = isOwn || Boolean(viewer);
 
   return (
-    <header className="glass-card animate-rise overflow-hidden rounded-[2rem] bg-canvas-2">
+    <header className="glass-card animate-rise overflow-hidden rounded-3xl bg-canvas-2">
       <div className="relative h-44 md:h-56">
         <CoverArt />
         {isOwn && (

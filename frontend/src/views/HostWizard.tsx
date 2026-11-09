@@ -59,7 +59,7 @@ function Progress({ step }: { step: number }) {
           key={index}
           className={`h-1.5 flex-1 rounded-full transition-colors duration-500 ${
             index <= step
-              ? "bg-linear-to-r from-brand-600 to-brand-500"
+              ? "bg-brand-600"
               : "bg-ink/10"
           }`}
         />
@@ -372,7 +372,7 @@ function WizardForm({
 
       {/* Sticky on phones so the action stays reachable on tall steps; the tab
           bar is hidden on this route (AppShell). */}
-      <div className="sticky bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-30 mt-5 rounded-[1.75rem] max-md:glass max-md:p-2 md:static">
+      <div className="sticky bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-30 mt-5 rounded-3xl max-md:glass max-md:p-2 md:static">
         {step < LAST_STEP ? (
           <Button className="w-full" onClick={next}>
             Next
@@ -404,7 +404,7 @@ function WizardSkeleton() {
   return (
     <div className="mx-auto max-w-2xl space-y-4 px-4 py-6">
       <Skeleton className="h-10 w-2/3" />
-      <Skeleton className="h-96 w-full rounded-[2rem]" />
+      <Skeleton className="h-96 w-full rounded-3xl" />
     </div>
   );
 }

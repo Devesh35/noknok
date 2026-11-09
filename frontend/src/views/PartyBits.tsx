@@ -62,7 +62,7 @@ export function NotFound() {
 export function PartySkeleton() {
   return (
     <div className="lg:px-8">
-      <Skeleton className="h-64 rounded-none rounded-b-[2rem] lg:mt-6 lg:h-80 lg:rounded-[2rem]" />
+      <Skeleton className="h-64 rounded-none rounded-b-3xl lg:mt-6 lg:h-80 lg:rounded-3xl" />
       <div className="space-y-3 p-4 lg:px-0">
         <Skeleton className="h-7 w-3/4" />
         <Skeleton className="h-4 w-1/2" />

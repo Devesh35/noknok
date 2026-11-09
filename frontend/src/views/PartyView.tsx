@@ -418,7 +418,7 @@ ${pageUrl}`;
           </div>
 
           <aside className="hidden lg:block">
-            <div className="glass sticky top-20 animate-rise space-y-4 rounded-[2rem] p-5">
+            <div className="glass sticky top-20 animate-rise space-y-4 rounded-3xl p-5">
               <PriceLabel activity={activity} />
               <div className="flex gap-2">
                 {interestButton}
@@ -439,7 +439,7 @@ ${pageUrl}`;
           </aside>
         </div>
 
-        <div className="glass fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-40 rounded-[1.75rem] px-4 py-3 lg:hidden">
+        <div className="glass fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-40 rounded-3xl px-4 py-3 lg:hidden">
           {issueNote && <div className="pb-2">{issueNote}</div>}
           <div className="flex items-center gap-3">
             <PriceLabel activity={activity} />

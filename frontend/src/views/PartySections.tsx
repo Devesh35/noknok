@@ -164,7 +164,7 @@ export function PartyBody({
           className="h-2.5 overflow-hidden rounded-full bg-ink/10"
         >
           <div
-            className="h-full origin-left animate-grow rounded-full bg-linear-to-r from-brand-600 to-accent transition-[width] duration-700 ease-out-soft"
+            className="h-full origin-left animate-grow rounded-full bg-brand-600 transition-[width] duration-700 ease-out-soft"
             style={{
               width: `${Math.min((activity.goingCount / activity.capacity) * 100, 100)}%`,
             }}

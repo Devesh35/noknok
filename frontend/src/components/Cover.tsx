@@ -28,7 +28,7 @@ export function Cover({
 
   return (
     <div
-      className={`relative isolate flex items-center justify-center overflow-hidden bg-linear-to-br ${meta.gradient} ${className}`}
+      className={`relative isolate flex items-center justify-center overflow-hidden ${meta.gradient} ${className}`}
       aria-hidden="true"
     >
       {hasPhoto ? (
@@ -46,11 +46,12 @@ export function Cover({
         </>
       ) : (
         <>
-          <span className="absolute -top-1/3 -left-1/4 -z-10 h-full w-2/3 rounded-full bg-white/30 blur-2xl" />
-          <span className="absolute -right-1/4 -bottom-1/2 -z-10 h-full w-2/3 rounded-full bg-black/20 blur-2xl" />
+          {/* Two paper discs behind the emoji, cut from lighter and darker stock. */}
+          <span className="absolute -top-1/3 -left-1/4 -z-10 h-full w-2/3 rounded-full bg-white/35" />
+          <span className="absolute -right-1/4 -bottom-1/2 -z-10 h-full w-2/3 rounded-full bg-black/15" />
           <span className={float ? "animate-float" : ""}>
             <span
-              className={`block drop-shadow-lg transition-transform duration-500 ease-spring group-hover:scale-125 group-hover:-rotate-6 ${emojiClassName}`}
+              className={`block drop-shadow-[3px_4px_0_rgb(43_42_51/0.25)] transition-transform duration-500 ease-spring group-hover:scale-125 group-hover:-rotate-6 ${emojiClassName}`}
             >
               {coverEmoji(activity.category, activity.subcategory)}
             </span>

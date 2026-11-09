@@ -41,7 +41,7 @@ const TEXT_LINK = "inline-flex min-h-11 items-center text-brand-700 hover:underl
 function ProfileSkeleton() {
   return (
     <div className="mx-auto max-w-7xl space-y-4 px-4 py-6 md:px-8">
-      <Skeleton className="h-64 w-full rounded-[2rem]" />
+      <Skeleton className="h-64 w-full rounded-3xl" />
       <Skeleton className="h-12 w-full rounded-full" />
       <Skeleton className="h-24 w-full rounded-3xl" />
       <Skeleton className="h-24 w-full rounded-3xl" />

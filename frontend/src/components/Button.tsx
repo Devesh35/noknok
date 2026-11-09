@@ -1,12 +1,13 @@
 import type { ButtonHTMLAttributes } from "react";
 
-type Variant = "primary" | "secondary" | "ghost";
+type Variant = "primary" | "secondary" | "sun" | "ghost";
 
 const VARIANTS: Record<Variant, string> = {
   primary:
-    "bg-brand-600 text-white shadow-lg shadow-brand-600/30 hover:shadow-xl hover:shadow-brand-600/40",
-  secondary:
-    "border border-line bg-surface/70 text-ink shadow-sm backdrop-blur hover:bg-surface-hi",
+    "bg-brand-600 text-white shadow-cut-brand hover:-translate-y-0.5 hover:bg-brand-500",
+  secondary: "bg-surface text-ink shadow-cut-sm hover:-translate-y-0.5 hover:bg-surface-hi",
+  // Sun-yellow paper: the call to action on a violet sheet.
+  sun: "bg-sun text-ink shadow-cut-sm hover:-translate-y-0.5",
   ghost: "text-brand-700 hover:bg-brand-600/10",
 };
 

@@ -47,7 +47,7 @@ export function ShortLink({ code }: { code: string }) {
   }
   return (
     <div className="space-y-3 p-4">
-      <Skeleton className="h-64 w-full rounded-[2rem]" />
+      <Skeleton className="h-64 w-full rounded-3xl" />
       <Skeleton className="h-7 w-2/3" />
     </div>
   );
