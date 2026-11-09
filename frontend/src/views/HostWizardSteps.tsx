@@ -12,7 +12,6 @@ import type {
   Category,
   City,
   Setting,
-  Visibility,
   WaitlistMode,
 } from "@/lib/types";
 
@@ -79,7 +78,6 @@ export interface Form {
   capacity: string;
   refundCutoffHours: string;
   waitlistMode: WaitlistMode;
-  visibility: Visibility;
   rules: string; // one per line
 }
 
@@ -118,7 +116,6 @@ export function blankForm(city: City): Form {
     capacity: "10",
     refundCutoffHours: "24",
     waitlistMode: "auto",
-    visibility: "open",
     rules: "",
   };
 }
@@ -157,7 +154,6 @@ export function formFrom(activity: Activity): Form {
     capacity: String(activity.capacity),
     refundCutoffHours: String(activity.refundCutoffHours),
     waitlistMode: activity.waitlistMode,
-    visibility: activity.visibility,
     rules: activity.tags.join("\n"),
   };
 }
@@ -267,7 +263,6 @@ export function toInput(form: Form): ActivityInput {
     priceP: form.collectPayment ? rupeesToPaise(Number(form.price)) : 0, // what a joiner pays
     upiId: form.collectPayment ? form.upiId.trim() : undefined,
     capacity: Number(form.capacity),
-    visibility: form.visibility,
     setting: form.setting,
     beginnerFriendly: form.beginnerFriendly,
     tags: form.rules

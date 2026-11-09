@@ -12,7 +12,7 @@ import { newId } from "@/lib/ids";
 import { config } from "@/server/config";
 
 // Dev-only sample data: a few hosts and a spread of upcoming events (free and
-// paid, open and friends-only, empty and nearly full) for trying the app.
+// paid, empty and nearly full) for trying the app.
 
 const HOSTS = [
   { handle: "seed_asha", name: "Asha Test", city: "Ulhasnagar" },
@@ -31,7 +31,6 @@ interface Seed {
   durationHours: number;
   priceP: number;
   capacity: number;
-  visibility?: "open" | "friends_of_friends" | "friends";
   setting: "indoor" | "outdoor";
   description: string;
   host: number;
@@ -47,8 +46,8 @@ const EVENTS: Seed[] = [
   { title: "Street food walk", category: "food", subcategory: "street_food", city: "Kalyan", venue: "Kalyan station market", area: "Kalyan East", inHours: 54, durationHours: 3, priceP: 20_000, capacity: 12, setting: "outdoor", host: 1, joinedBy: [0, 2], description: "Six stops, one plate each. Vegetarian and non-veg options. Cash tip for the vendors is on us." },
   { title: "Sunrise yoga", category: "fitness", subcategory: "yoga", city: "Ambernath", venue: "Lakeside lawn", area: "Ambernath West", inHours: 76, durationHours: 1, priceP: 0, capacity: 20, setting: "outdoor", host: 2, description: "Gentle one-hour flow for beginners. Bring a mat and a light layer." },
   { title: "Open mic evening", category: "music", subcategory: "open_mic", city: "Kalyan", venue: "The Green Room", area: "Kalyan West", inHours: 80, durationHours: 3, priceP: 10_000, capacity: 30, setting: "indoor", host: 1, description: "Songs, poems, stand-up, anything under five minutes. Sign up at the door or just come and listen." },
-  { title: "Friends-only potluck", category: "food", subcategory: "potluck", city: "Ulhasnagar", venue: "Asha's terrace", area: "Camp 4", inHours: 100, durationHours: 3, priceP: 0, capacity: 10, visibility: "friends", setting: "outdoor", host: 0, description: "Bring a dish to share. Only for friends and anyone with the invite link." },
-  { title: "Photography walk", category: "creative", subcategory: "photography", city: "Ulhasnagar", venue: "Old market lanes", area: "Camp 1", inHours: 120, durationHours: 2, priceP: 0, capacity: 10, visibility: "friends_of_friends", setting: "outdoor", host: 0, description: "Golden-hour walk through the old lanes. Phones are fine, cameras welcome." },
+  { title: "Terrace potluck", category: "food", subcategory: "potluck", city: "Ulhasnagar", venue: "Asha's terrace", area: "Camp 4", inHours: 100, durationHours: 3, priceP: 0, capacity: 10, setting: "outdoor", host: 0, description: "Bring a dish to share. Plates and chai are sorted." },
+  { title: "Photography walk", category: "creative", subcategory: "photography", city: "Ulhasnagar", venue: "Old market lanes", area: "Camp 1", inHours: 120, durationHours: 2, priceP: 0, capacity: 10, setting: "outdoor", host: 0, description: "Golden-hour walk through the old lanes. Phones are fine, cameras welcome." },
   { title: "Stand-up comedy night", category: "entertainment", subcategory: "standup", city: "Kalyan", venue: "Comedy Cellar", area: "Kalyan West", inHours: 144, durationHours: 2, priceP: 30_000, capacity: 25, setting: "indoor", host: 1, joinedBy: [0, 2], description: "Four comics, one headliner. Doors open 30 minutes early." },
   { title: "Rooftop house party", category: "event", subcategory: "party", city: "Ulhasnagar", venue: "Asha's rooftop", area: "Camp 3", inHours: 14, durationHours: 5, priceP: 0, capacity: 25, setting: "outdoor", host: 0, joinedBy: [1, 2], description: "Playlist, snacks and a skyline view. Bring a friend, bring a drink (soft or otherwise, 18+). Music off at 11." },
   { title: "Birthday bash for Rohan", category: "event", subcategory: "birthday", city: "Kalyan", venue: "The Green Room", area: "Kalyan West", inHours: 62, durationHours: 4, priceP: 0, capacity: 30, setting: "indoor", host: 1, joinedBy: [0], description: "Cake at 8, dancing after. No gifts, just turn up. Come hungry." },
@@ -109,7 +108,6 @@ export async function seedTestEvents(): Promise<{ hosts: number; events: number 
       endsAt: new Date(start + seed.durationHours * HOUR_MS).toISOString(),
       priceP: seed.priceP,
       capacity: seed.capacity,
-      visibility: seed.visibility ?? "open",
       setting: seed.setting,
       beginnerFriendly: true,
       tags: [],

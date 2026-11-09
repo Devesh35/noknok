@@ -99,7 +99,7 @@ export function DevView() {
       <section className={CARD}>
         <h2 className={HEADING}>Switch user</h2>
         <p className="text-sm text-soft">
-          Become any user to see the other side of a flow: host vs joiner, friend vs stranger.
+          Become any user to see the other side of a flow: host vs joiner.
           {current ? ` You are ${current.name}.` : " You are logged out."}
         </p>
         <div className="space-y-2">
@@ -186,16 +186,6 @@ export function DevView() {
       </section>
 
       <section className={CARD}>
-        <h2 className={HEADING}>Friends</h2>
-        <Toggle
-          label="Auto-accept friend requests"
-          hint="Adding a friend connects you instantly, without the other person accepting."
-          checked={dev.autoAcceptFriends}
-          onChange={(autoAcceptFriends) => run(updateDev({ autoAcceptFriends }))}
-        />
-      </section>
-
-      <section className={CARD}>
         <h2 className={HEADING}>Payments</h2>
         <p className="text-sm text-soft">
           Mode:{" "}
@@ -230,8 +220,8 @@ export function DevView() {
       <section className={CARD}>
         <h2 className={HEADING}>Test events</h2>
         <p className="text-sm text-soft">
-          Adds three test hosts and sixteen upcoming events across all cities: free and paid, open and
-          friends-only, empty and nearly full. Running it again only adds what is missing.
+          Adds three test hosts and sixteen upcoming events across all cities: free and paid,
+          empty and nearly full. Running it again only adds what is missing.
         </p>
         <Button
           variant="secondary"

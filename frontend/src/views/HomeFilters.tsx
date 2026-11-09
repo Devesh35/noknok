@@ -4,8 +4,7 @@ import type { ActivityListQuery } from "@/api";
 import { Button } from "@/components/Button";
 import { Chip } from "@/components/Chip";
 import { Sheet } from "@/components/Sheet";
-import { VISIBILITIES, VISIBILITY_META } from "@/lib/activity";
-import type { Category, Setting, Visibility } from "@/lib/types";
+import type { Category, Setting } from "@/lib/types";
 
 export type DateFilter = ActivityListQuery["date"];
 
@@ -24,22 +23,18 @@ const SETTING_OPTIONS: { value: Setting | "any"; label: string }[] = [
 
 export interface Filters {
   category: Category | "all";
-  visibility: Visibility | "all";
   date: DateFilter;
   setting: Setting | "any";
   freeOnly: boolean;
   beginnerOnly: boolean;
-  showPrivate: boolean;
 }
 
 export const NO_FILTERS: Filters = {
   category: "all",
-  visibility: "all",
   date: "any",
   setting: "any",
   freeOnly: false,
   beginnerOnly: false,
-  showPrivate: false,
 };
 
 // Filtering is the server's job; this is the query it gets.
@@ -49,14 +44,11 @@ export function toListQuery(
 ): Partial<ActivityListQuery> {
   return {
     category: filters.category === "all" ? undefined : filters.category,
-    visibility: filters.visibility === "all" ? undefined : filters.visibility,
     date: filters.date,
     setting: filters.setting === "any" ? undefined : filters.setting,
     free: filters.freeOnly || undefined,
     beginner: filters.beginnerOnly || undefined,
     q: query || undefined,
-    // Plans the viewer can't open stay hidden unless they ask to see them.
-    includeLocked: filters.showPrivate || undefined,
   };
 }
 
@@ -119,18 +111,6 @@ export function FiltersSheet({
           options={DATE_OPTIONS}
         />
         <ChipGroup
-          label="Who can join"
-          value={picked.visibility}
-          onChange={(visibility) => update({ visibility })}
-          options={[
-            { value: "all" as const, label: "Any" },
-            ...VISIBILITIES.map((visibility) => ({
-              value: visibility,
-              label: `${VISIBILITY_META[visibility].emoji} ${VISIBILITY_META[visibility].label}`,
-            })),
-          ]}
-        />
-        <ChipGroup
           label="Indoors or outdoors"
           value={picked.setting}
           onChange={(setting) => update({ setting })}
@@ -147,12 +127,6 @@ export function FiltersSheet({
               onClick={() => update({ beginnerOnly: !picked.beginnerOnly })}
             >
               Beginner friendly
-            </Chip>
-            <Chip
-              selected={picked.showPrivate}
-              onClick={() => update({ showPrivate: !picked.showPrivate })}
-            >
-              Show private plans
             </Chip>
           </div>
         </fieldset>

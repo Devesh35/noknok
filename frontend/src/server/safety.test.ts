@@ -78,7 +78,6 @@ async function plan(hostId: string, capacity: number, priceP = 0, startInMs = 2 
     endsAt: new Date(start + 60 * 60 * 1000),
     priceP,
     capacity,
-    visibility: "open",
     inviteToken: `inv${seq}`,
     shortCode: `SAFE${seq}`,
   });
@@ -98,7 +97,6 @@ function inputFrom(a: Awaited<ReturnType<typeof plan>>, patch: Partial<ActivityI
     endsAt: a.endsAt.toISOString(),
     priceP: a.priceP,
     capacity: a.capacity,
-    visibility: "open",
     setting: "outdoor",
     beginnerFriendly: true,
     tags: [],

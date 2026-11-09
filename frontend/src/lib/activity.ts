@@ -1,5 +1,5 @@
 import { COVER_FILES } from "@/lib/covers";
-import type { Activity, Category, City, Visibility } from "@/lib/types";
+import type { Activity, Category, City } from "@/lib/types";
 
 export const CATEGORY_META: Record<
   Category,
@@ -284,30 +284,6 @@ export const AREAS_BY_CITY: Record<City, readonly string[]> = {
 export function areasFor(city: City | ""): readonly string[] {
   return city ? AREAS_BY_CITY[city] : [];
 }
-
-// "Who can join?", from most to least open.
-export const VISIBILITY_META: Record<
-  Visibility,
-  { label: string; emoji: string; help: string }
-> = {
-  open: {
-    label: "Anyone",
-    emoji: "🌍",
-    help: "Anyone on NokNok can see and join.",
-  },
-  friends_of_friends: {
-    label: "Friends of friends",
-    emoji: "👥",
-    help: "Your friends, and people who share a friend with you.",
-  },
-  friends: {
-    label: "Friends only",
-    emoji: "🔒",
-    help: "Only your friends, plus anyone you send your invite link.",
-  },
-};
-
-export const VISIBILITIES = Object.keys(VISIBILITY_META) as Visibility[];
 
 export function byStart(a: Activity, b: Activity): number {
   return a.startsAt.localeCompare(b.startsAt);

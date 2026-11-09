@@ -27,7 +27,6 @@ import {
   BackButton,
   HostBlock,
   InviteCapture,
-  LockedParty,
   NotFound,
   OVERLAY_BUTTON,
   PartySkeleton,
@@ -87,23 +86,6 @@ export function PartyView({ id }: { id: string }) {
   }
 
   const capture = <InviteCapture activityId={data.activity.id} />;
-  if (!data.viewer.canView) {
-    return (
-      <ViewTransition key="locked" enter="fade-in" default="none">
-        <div>
-          {capture}
-          <LockedParty
-            activity={data.activity}
-            host={data.host}
-            hostStats={data.hostStats}
-            mutual={data.viewer.mutualWithHost}
-            viewer={session.user}
-            request={data.viewer.friendRequest}
-          />
-        </div>
-      </ViewTransition>
-    );
-  }
   return (
     <PartyContent
       data={data}
@@ -159,13 +141,6 @@ function PartyContent({
   const inviter = data.viewer.invite?.inviter;
 
   const interested = data.viewer.interested;
-  // The host isn't counted in "going", so never list them as a friend who's in.
-  const friends = data.viewer.friendsGoing.filter(
-    (f) => f.id !== activity.hostId,
-  );
-  const hostFriend = data.viewer.isFriendOfHost
-    ? host.name.split(" ")[0]
-    : null;
   const canBeInterested =
     !cancelled && !past && !isHost && myJoin?.status !== "going";
 
@@ -226,7 +201,7 @@ ${pageUrl}`;
   const origin = typeof window === "undefined" ? "" : window.location.origin;
   const shareParams = new URLSearchParams();
   if (viewer) shareParams.set("ref", viewer.id);
-  const isInviteLink = isHost && activity.visibility !== "open";
+  const isInviteLink = isHost;
   if (isInviteLink && activity.inviteToken)
     shareParams.set("invite", activity.inviteToken);
   const query = shareParams.toString();
@@ -406,12 +381,7 @@ ${pageUrl}`;
               live={!past && !cancelled}
             />
 
-            <HostBlock
-              host={host}
-              stats={hostStats}
-              mutual={data.viewer.mutualWithHost}
-              friend={data.viewer.isFriendOfHost}
-            />
+            <HostBlock host={host} stats={hostStats} />
 
             {past &&
               !cancelled &&
@@ -427,7 +397,6 @@ ${pageUrl}`;
             <PartyBody
               activity={activity}
               attendees={attendees}
-              friends={friends}
               spotsLeft={spotsLeft}
               live={!past && !cancelled}
               waitlistNote={
@@ -435,7 +404,6 @@ ${pageUrl}`;
                   ? waitlistNote
                   : null
               }
-              hostFriend={hostFriend}
             />
 
             {!isHost && (

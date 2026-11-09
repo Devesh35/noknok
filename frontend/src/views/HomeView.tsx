@@ -211,7 +211,7 @@ export function HomeView() {
   const nothingFound =
     items !== null &&
     (searching
-      ? items.every((item) => item.locked) && peopleFound.length === 0
+      ? items.length === 0 && peopleFound.length === 0
       : items.length === 0);
   const filterCount = activeCount(picked) + (day ? 1 : 0);
 

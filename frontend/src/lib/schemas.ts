@@ -62,7 +62,7 @@ export const settingsPatch = z
     email: z.boolean(),
     sms: z.boolean(),
     whatsapp: z.boolean(),
-    joinedVisibility: z.enum(["everyone", "friends", "nobody"]),
+    joinedVisibility: z.enum(["everyone", "nobody"]),
   })
   .partial();
 export type SettingsPatch = z.infer<typeof settingsPatch>;
@@ -89,7 +89,6 @@ export const activityInput = z
     // money for now); dropped on a free one.
     upiId: z.string().trim().regex(UPI_ID_RE, "Enter a UPI id like name@bank").optional(),
     capacity: z.number().int().min(1).max(500),
-    visibility: z.enum(["friends", "friends_of_friends", "open"]),
     setting: z.enum(["indoor", "outdoor"]),
     beginnerFriendly: z.boolean(),
     tags: z.array(z.string().trim().min(1).max(60)).max(10),
@@ -124,13 +123,11 @@ export type QuickPlanInput = z.infer<typeof quickPlanInput>;
 export const activityListQuery = z.object({
   city: city.optional(),
   category: category.optional(),
-  visibility: z.enum(["friends", "friends_of_friends", "open"]).optional(),
   date: z.enum(["any", "today", "tomorrow", "weekend", "week"]).default("any"),
   setting: z.enum(["indoor", "outdoor"]).optional(),
   free: z.coerce.boolean().optional(),
   beginner: z.coerce.boolean().optional(),
   q: z.string().trim().max(80).optional(),
-  includeLocked: z.coerce.boolean().optional(),
   hostId: z.string().optional(),
   limit: z.coerce.number().int().min(1).max(50).default(50),
 });
@@ -153,7 +150,6 @@ export const paymentVerifyInput = z.union([
 ]);
 
 export const checkInInput = z.object({ ticketId: z.string().trim().min(1) });
-export const friendRequestInput = z.object({ toId: z.string() });
 export const reviewInput = z.object({
   rating: z.number().int().min(1).max(5),
   tags: z.array(z.string().max(40)).max(10),
@@ -166,7 +162,6 @@ export const reportInput = z.object({
 
 export const devSettingsPatch = z
   .object({
-    autoAcceptFriends: z.boolean(),
     feeModel: z.enum(["joiner", "host"]),
     feePercent: z.number().min(0).max(30),
     timeOffsetMs: z.number().int(),

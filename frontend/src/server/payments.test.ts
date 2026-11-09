@@ -129,7 +129,6 @@ async function paidPlan(capacity = 10, priceP = 49_900) {
     endsAt: new Date(start + 2 * 60 * 60 * 1000),
     priceP,
     capacity,
-    visibility: "open",
     inviteToken: `inv${seq}`,
     shortCode: `PAY${seq}`,
   });

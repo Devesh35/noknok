@@ -15,7 +15,6 @@ import type {
   UserStats,
 } from "@/lib/types";
 import { ApiError } from "@/lib/errors";
-import { friendIds, mutualFriendIds } from "@/lib/visibility";
 import { LIVE_STATUSES } from "@/server/access";
 import { cancelActivityAs } from "@/server/activities";
 import { audit } from "@/server/audit";
@@ -25,12 +24,10 @@ import { devSettings, now } from "@/server/clock";
 import { config } from "@/server/config";
 import { connectDb } from "@/server/db";
 import { deleteFirebaseUser } from "@/server/firebase";
-import { toFriendRequest, toMe, toUser } from "@/server/dto";
-import { graphFor, removeFriendship } from "@/server/friends";
+import { toMe, toUser } from "@/server/dto";
 import { leaveActivity, removeFromActivity } from "@/server/joins";
 import {
   ActivityModel,
-  FriendRequestModel,
   InviteOpenModel,
   JoinModel,
   ReviewModel,
@@ -208,8 +205,8 @@ export async function updateSettings(
   return toMe(doc);
 }
 
-// Returns whether the user is now blocked. Blocking also unfriends and takes
-// them off my upcoming plans (refunded in full), so they can't stay in.
+// Returns whether the user is now blocked. Blocking also takes them off my
+// upcoming plans (refunded in full), so they can't stay in.
 export async function toggleBlock(
   me: UserDoc,
   userId: string,
@@ -225,7 +222,6 @@ export async function toggleBlock(
   );
   await audit(me._id, blocked ? "user.unblock" : "user.block", "user", userId);
   if (!blocked) {
-    await removeFriendship(me, userId);
     const mine = await upcomingHostedBy(me._id);
     for (const activity of mine)
       await removeFromActivity(me._id, activity, userId);
@@ -349,33 +345,5 @@ export async function searchPeople(
   })
     .limit(SEARCH_LIMIT)
     .lean();
-  const ids = docs.map((d) => d._id);
-  const [graph, pending] = await Promise.all([
-    graphFor([viewer?._id, ...ids]),
-    viewer
-      ? FriendRequestModel.find({
-          status: "pending",
-          $or: [
-            { fromId: viewer._id, toId: { $in: ids } },
-            { toId: viewer._id, fromId: { $in: ids } },
-          ],
-        }).lean()
-      : [],
-  ]);
-  const mine = viewer
-    ? new Set(friendIds(graph, viewer._id))
-    : new Set<string>();
-  return docs.map((doc) => {
-    const request = pending.find(
-      (r) => r.fromId === doc._id || r.toId === doc._id,
-    );
-    return {
-      user: toUser(doc),
-      isFriend: mine.has(doc._id),
-      mutualCount: viewer
-        ? mutualFriendIds(graph, viewer._id, doc._id).length
-        : 0,
-      request: request ? toFriendRequest(request) : null,
-    };
-  });
+  return docs.map((doc) => ({ user: toUser(doc) }));
 }

@@ -6,7 +6,7 @@ import { cardsFor } from "@/server/activities.cards";
 import { devSettings, now } from "@/server/clock";
 import { connectDb } from "@/server/db";
 import { toActivity, toJoin, toUser } from "@/server/dto";
-import { usersByIds } from "@/server/friends";
+import { usersByIds } from "@/server/users.shared";
 import { isPast } from "@/server/joins.shared";
 import { ActivityModel, JoinModel, type ActivityDoc, type JoinDoc, type UserDoc } from "@/server/models";
 import { fail } from "@/server/respond";

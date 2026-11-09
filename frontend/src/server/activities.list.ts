@@ -6,7 +6,7 @@ import { CATEGORIES_LIST, type ActivityCardItem, type Category } from "@/lib/typ
 import { cardsFor } from "@/server/activities.cards";
 import { devSettings, now } from "@/server/clock";
 import { connectDb } from "@/server/db";
-import { usersByIds } from "@/server/friends";
+import { usersByIds } from "@/server/users.shared";
 import { ActivityModel, type ActivityDoc, type UserDoc } from "@/server/models";
 import { escapeRegex } from "@/server/users";
 
@@ -74,8 +74,8 @@ export interface ActivityList {
   categories: Category[];
 }
 
-// Discover list. Upcoming, active plans the viewer may see, plus locked ones
-// when asked. A host filter also returns that host's past and cancelled plans.
+// Discover list. Upcoming, active plans the viewer may see. A host filter
+// also returns that host's past and cancelled plans.
 export async function listActivities(
   query: ActivityListQuery,
   viewer: UserDoc | null,
@@ -89,7 +89,6 @@ export async function listActivities(
     filter.endsAt = { $gt: new Date(now()) };
   }
   if (query.city) filter.city = query.city;
-  if (query.visibility) filter.visibility = query.visibility;
   if (query.setting) filter.setting = query.setting;
   if (query.free) filter.priceP = 0;
   if (query.beginner) filter.beginnerFriendly = true;
@@ -102,7 +101,7 @@ export async function listActivities(
   if (ranges.length === 1) filter.startsAt = ranges[0];
   else if (ranges.length) filter.$and = ranges.map((startsAt) => ({ startsAt }));
 
-  // Blocks, locks and the category chip are still applied in code below;
+  // Blocks and the category chip are still applied in code below;
   // fetching more than the page keeps the filtered page full.
   const dated = await ActivityModel.find(filter)
     .sort({ startsAt: 1 })
@@ -117,7 +116,7 @@ export async function listActivities(
 
   const chosen = query.category ? open.filter((doc) => doc.category === query.category) : open;
   const cards = await cardsFor(chosen, viewer);
-  const items = cards.filter((card) => query.includeLocked || !card.locked).slice(0, query.limit);
+  const items = cards.slice(0, query.limit);
   const categories = CATEGORIES_LIST.filter((c) => open.some((doc) => doc.category === c));
   return { items, categories };
 }

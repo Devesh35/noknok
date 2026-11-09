@@ -234,7 +234,6 @@ export function PeopleNearYou({
   const seen = new Set<string>(user ? [user.id] : []);
   const counts = new Map<string, { user: User; plans: number }>();
   for (const item of items) {
-    if (item.locked) continue;
     for (const person of [item.host, ...item.attendees]) {
       if (seen.has(person.id)) {
         const entry = counts.get(person.id);
@@ -245,11 +244,7 @@ export function PeopleNearYou({
       counts.set(person.id, { user: person, plans: 1 });
     }
   }
-  const friendIds = new Set(
-    items.flatMap((item) => item.friends.map((f) => f.id)),
-  );
   const people = [...counts.values()]
-    .filter((entry) => !friendIds.has(entry.user.id))
     .sort((a, b) => b.plans - a.plans)
     .slice(0, MAX_PEOPLE);
   if (people.length === 0) return null;

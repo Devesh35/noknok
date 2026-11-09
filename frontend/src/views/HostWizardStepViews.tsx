@@ -13,8 +13,6 @@ import {
   CATEGORIES,
   CATEGORY_META,
   SUBCATEGORIES,
-  VISIBILITIES,
-  VISIBILITY_META,
 } from "@/lib/activity";
 import { directBreakdown } from "@/lib/fees";
 import { formatInr, rupeesToPaise } from "@/lib/format";
@@ -233,44 +231,6 @@ export function StepDetails({
           onChange={(change) => patch(change)}
           errors={errors}
         />
-      </section>
-
-      <section>
-        <p className={`mb-2 ${SECTION_LABEL}`}>Who can join?</p>
-        <div
-          role="radiogroup"
-          aria-label="Who can join"
-          className="grid grid-cols-3 gap-2"
-        >
-          {VISIBILITIES.map((visibility) => {
-            const selected = form.visibility === visibility;
-            return (
-              <button
-                key={visibility}
-                type="button"
-                role="radio"
-                aria-checked={selected}
-                title={VISIBILITY_META[visibility].help}
-                onClick={() => patch({ visibility })}
-                className={`flex min-h-12 items-center justify-center gap-1.5 rounded-2xl border-2 px-2 text-sm font-semibold transition duration-200 active:scale-[0.98] ${
-                  selected
-                    ? "border-brand-600 bg-brand-600/10 text-ink"
-                    : "border-line bg-surface/50 text-soft hover:bg-surface-hi"
-                }`}
-              >
-                <span aria-hidden="true">
-                  {VISIBILITY_META[visibility].emoji}
-                </span>
-                <span className="truncate">
-                  {VISIBILITY_META[visibility].label}
-                </span>
-              </button>
-            );
-          })}
-        </div>
-        <p className="mt-2 text-xs text-muted">
-          {VISIBILITY_META[form.visibility].help}
-        </p>
       </section>
 
       <section className="space-y-3">

@@ -91,7 +91,6 @@ const CITY_OPTIONS: SelectOption<City>[] = CITIES.map((city) => ({
 }));
 const PRIVACY_OPTIONS: SelectOption<UserSettings["joinedVisibility"]>[] = [
   { value: "everyone", label: "Everyone" },
-  { value: "friends", label: "Only my friends" },
   { value: "nobody", label: "Nobody" },
 ];
 
@@ -598,7 +597,7 @@ export function SettingsView() {
             <SectionHead
               icon={<LockIcon className="h-6 w-6" />}
               title="Privacy"
-              blurb="Control who can see your activities and connect with you."
+              blurb="Control who can see the activities you've joined."
             />
             <div className={ROWS}>
               <div className={ROW}>
@@ -724,7 +723,7 @@ export function SettingsView() {
                     Delete account
                   </span>
                   <span className="block text-xs text-muted">
-                    Removes your plans, tickets and friends. Can&apos;t be
+                    Removes your plans and tickets. Can&apos;t be
                     undone.
                   </span>
                 </span>
@@ -747,7 +746,7 @@ export function SettingsView() {
         title="Delete your account?"
       >
         <p className="text-sm text-soft">
-          This removes your account, your plans, your tickets and your friends.
+          This removes your account, your plans and your tickets.
           It can&apos;t be undone.
         </p>
         <div className="mt-5 flex flex-col gap-2">

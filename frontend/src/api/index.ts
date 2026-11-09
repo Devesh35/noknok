@@ -7,7 +7,6 @@ export * from "@/api/session";
 export * from "@/api/activities";
 export * from "@/api/joins";
 export * from "@/api/users";
-export * from "@/api/social";
 export * from "@/api/dev";
 export { uploadImage } from "@/api/images";
 export * from "@/api/geo";

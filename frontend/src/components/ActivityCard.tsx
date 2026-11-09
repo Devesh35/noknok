@@ -9,9 +9,9 @@ import {
 } from "react";
 import { setInterested } from "@/api";
 import { Avatar } from "@/components/Avatar";
-import { CategoryBadge, VisibilityBadge } from "@/components/Badge";
+import { CategoryBadge } from "@/components/Badge";
 import { Cover } from "@/components/Cover";
-import { ClockIcon, HeartIcon, LockIcon, MapPinIcon } from "@/components/icons";
+import { ClockIcon, HeartIcon, MapPinIcon } from "@/components/icons";
 import { NAV_FORWARD } from "@/components/PageTransition";
 import { formatDateTime, formatPrice, formatTime, plural } from "@/lib/format";
 import {
@@ -28,11 +28,7 @@ interface ActivityCardProps {
   host?: User;
   // People going, shown as faces: who is there matters more than the listing.
   attendees?: User[];
-  // The viewer's friends who are going or hosting.
-  friends?: User[];
   compact?: boolean;
-  // The viewer may not see this activity: details are hidden behind a lock.
-  locked?: boolean;
   // Short status shown instead of the going count, e.g. "Waitlist #2".
   note?: string;
   // Distinguishes cards for the same activity shown in different lists on one page.
@@ -123,9 +119,7 @@ export function ActivityCard({
   going,
   host,
   attendees = [],
-  friends = [],
   compact = false,
-  locked = false,
   note,
   scope = "list",
   preview = false,
@@ -144,21 +138,8 @@ export function ActivityCard({
   const spotsLeft = Math.max(activity.capacity - going, 0);
 
   let people: string;
-  // `friends` includes a host friend, who isn't counted in "going": name them
-  // as the host, and only friends with a ticket as going.
-  const goingFriends = friends.filter((f) => f.id !== activity.hostId);
-  const hostFriend = friends.find((f) => f.id === activity.hostId);
   if (cancelled) people = "Cancelled";
   else if (note) people = note;
-  else if (goingFriends.length > 0) {
-    const others = goingFriends.length - 1;
-    people = `${goingFriends[0].name.split(" ")[0]}${
-      others > 0 ? ` +${others}` : ""
-    } going`;
-  } else if (hostFriend)
-    people = `Hosted by your friend ${hostFriend.name.split(" ")[0]}${
-      going > 0 ? ` · ${going} going` : ""
-    }`;
   else if (going === 0) people = "Be the first to join";
   else people = `${going} ${going === 1 ? "person is" : "people are"} going`;
 
@@ -192,10 +173,10 @@ export function ActivityCard({
   ) : (
     <Cover
       activity={activity}
-      className={`h-44 w-full md:h-48 ${locked ? "scale-110 blur-xl" : ""} ${cancelled ? "grayscale" : ""}`}
+      className={`h-44 w-full md:h-48 ${cancelled ? "grayscale" : ""}`}
     />
   );
-  if (isMorphSource && !locked) {
+  if (isMorphSource) {
     cover = (
       <ViewTransition
         name={coverTransitionName(activity.id)}
@@ -230,38 +211,6 @@ export function ActivityCard({
     );
   }
 
-  if (locked) {
-    return frame(
-      `group glass-card block overflow-hidden rounded-3xl hover:-translate-y-1 hover:shadow-2xl hover:shadow-brand-600/15 ${className}`,
-      <>
-        <div className="relative overflow-hidden">
-          {cover}
-          <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-black/40 text-white">
-            <span className="flex h-12 w-12 items-center justify-center rounded-full border border-white/40 bg-white/20 backdrop-blur-md">
-              <LockIcon className="h-5 w-5" />
-            </span>
-            <VisibilityBadge visibility={activity.visibility} />
-          </div>
-        </div>
-        <div className="space-y-1.5 p-4 md:p-5">
-          <h3 className="truncate text-lg font-bold text-ink md:text-xl">
-            Private plan
-          </h3>
-          <p className="truncate text-base text-soft">
-            {formatDateTime(activity.startsAt)}
-          </p>
-          <p className="text-base text-muted">
-            {host
-              ? activity.visibility === "friends"
-                ? `Add ${host.name.split(" ")[0]} as a friend to see this`
-                : `For friends of ${host.name.split(" ")[0]}'s friends`
-              : "Only visible to the host's circle"}
-          </p>
-        </div>
-      </>,
-    );
-  }
-
   return frame(
     `group glass-card block overflow-hidden rounded-3xl hover:-translate-y-1 hover:shadow-2xl hover:shadow-brand-600/15 ${className}`,
     <>
@@ -273,12 +222,10 @@ export function ActivityCard({
               category={activity.category}
               subcategory={activity.subcategory}
             />
-            {mine && !cancelled ? (
+            {mine && !cancelled && (
               <span className="rounded-full bg-success px-2.5 py-1 text-xs font-bold text-white shadow">
                 You&apos;re going
               </span>
-            ) : (
-              <VisibilityBadge visibility={activity.visibility} />
             )}
           </div>
           {interested !== undefined && !preview && !cancelled && (
@@ -332,11 +279,7 @@ export function ActivityCard({
           )}
           <span
             className={`min-w-0 truncate text-sm font-semibold ${
-              cancelled
-                ? "text-red-400"
-                : friends.length > 0
-                  ? "text-brand-700"
-                  : "text-ink"
+              cancelled ? "text-red-400" : "text-ink"
             }`}
           >
             {people}

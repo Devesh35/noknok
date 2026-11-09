@@ -23,15 +23,12 @@ const ICONS: Record<NotificationType, string> = {
   new_joiner: "🙌",
   joiner_left: "👋",
   plan_updated: "✏️",
-  friend_request: "👋",
-  friend_accepted: "🤝",
   cancelled: "🚫",
   refund: "💸",
   waitlist_promoted: "🎉",
   waitlist_request: "⏳",
   reminder: "⏰",
   review: "⭐",
-  friend_joined: "🧑‍🤝‍🧑",
   needs_people: "📣",
   payment_failed: "⚠️",
 };
@@ -59,7 +56,7 @@ export function NotificationsView() {
         page
         emoji="🔔"
         title="Log in to see your alerts"
-        body="Join confirmations, friend requests and reminders show up here."
+        body="Join confirmations, plan updates and reminders show up here."
         action={
           <Link href="/login?next=/notifications" className={buttonClass("primary")}>
             Log in
@@ -105,7 +102,7 @@ export function NotificationsView() {
         <EmptyState
           emoji="🔔"
           title="You're all caught up"
-          body="Join something or add a friend and it'll show up here."
+          body="Join something and it'll show up here."
         />
       ) : (
         <ul className="stagger-fade mt-4 space-y-2">

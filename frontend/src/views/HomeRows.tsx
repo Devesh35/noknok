@@ -48,8 +48,6 @@ function Cards({
             going={item.activity.goingCount}
             host={item.host}
             attendees={item.attendees}
-            friends={item.friends}
-            locked={item.locked}
             mine={item.myJoin?.status === "going"}
             interested={canSave ? item.interested : undefined}
             scope={scope}
@@ -101,8 +99,7 @@ function Row({
   );
 }
 
-// People and plans matching the search box. Locked plans are left out so a
-// search can't reveal the title of a plan the viewer isn't allowed to see.
+// People and plans matching the search box.
 export function SearchResults({
   query,
   items,
@@ -114,7 +111,7 @@ export function SearchResults({
   people: PersonResult[];
   user: Me | null;
 }) {
-  const results = items.filter((item) => !item.locked);
+  const results = items;
   return (
     <div className="space-y-6">
       {people.length > 0 && (
@@ -124,17 +121,7 @@ export function SearchResults({
           </h2>
           <div className="stagger-fade grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">
             {people.map((person) => (
-              <UserRow
-                key={person.user.id}
-                user={person.user}
-                note={
-                  person.isFriend
-                    ? "Friend"
-                    : person.mutualCount > 0
-                      ? `${person.mutualCount} mutual friend${person.mutualCount === 1 ? "" : "s"}`
-                      : undefined
-                }
-              />
+              <UserRow key={person.user.id} user={person.user} />
             ))}
           </div>
         </section>
@@ -165,7 +152,7 @@ export function HomeSections({
   onView: (view: "list" | "map") => void;
 }) {
   const canSave = user !== null;
-  const open = items.filter((item) => !item.locked);
+  const open = items;
   const today = open.filter((item) =>
     isSameDay(new Date(item.activity.startsAt), new Date(now())),
   );
@@ -187,10 +174,6 @@ export function HomeSections({
           items: take((item) => today.includes(item)),
         }
       : { id: "soon", title: "Coming up ⚡", items: take(() => true) };
-  // Friends with a ticket; a friend who only hosts isn't "going".
-  const withFriends = take((item) =>
-    item.friends.some((f) => f.id !== item.activity.hostId),
-  );
   const forYou = user
     ? take(
         (item) =>
@@ -213,12 +196,6 @@ export function HomeSections({
         id={first.id}
         title={first.title}
         items={first.items}
-        canSave={canSave}
-      />
-      <Row
-        id="friends"
-        title="Your friends are going"
-        items={withFriends}
         canSave={canSave}
       />
       <Row id="foryou" title="For you ✨" items={forYou} canSave={canSave} />
@@ -268,9 +245,7 @@ export function HomeSections({
           />
         ) : view === "map" ? (
           <MapView
-            activities={nearby
-              .filter((item) => !item.locked)
-              .map((item) => item.activity)}
+            activities={nearby.map((item) => item.activity)}
             center={LAUNCH_CENTER}
           />
         ) : (

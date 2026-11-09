@@ -3,31 +3,18 @@
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useState, ViewTransition } from "react";
-import {
-  acceptFriendRequest,
-  addReview,
-  openInvite,
-  sendFriendRequest,
-} from "@/api";
+import { addReview, openInvite } from "@/api";
 import { Avatar } from "@/components/Avatar";
-import { VisibilityBadge } from "@/components/Badge";
 import { Button, buttonClass } from "@/components/Button";
 import { Chip } from "@/components/Chip";
-import { Cover } from "@/components/Cover";
 import { EmptyState } from "@/components/EmptyState";
-import { ArrowLeftIcon, LockIcon } from "@/components/icons";
+import { ArrowLeftIcon } from "@/components/icons";
 import { NAV_BACK } from "@/components/PageTransition";
 import { Skeleton } from "@/components/Skeleton";
 import { Stars, VerifiedBadges } from "@/components/UserBits";
-import { formatDateTime, formatPrice } from "@/lib/format";
+import { formatPrice } from "@/lib/format";
 import { toast } from "@/lib/toast";
-import type {
-  Activity,
-  FriendRequest,
-  Review,
-  User,
-  UserStats,
-} from "@/lib/types";
+import type { Activity, Review, User, UserStats } from "@/lib/types";
 
 const REVIEW_TAGS = [
   "On time",
@@ -99,17 +86,7 @@ export function BackButton() {
   );
 }
 
-export function HostBlock({
-  host,
-  stats,
-  mutual,
-  friend,
-}: {
-  host: User;
-  stats: UserStats;
-  mutual: User[];
-  friend: boolean;
-}) {
+export function HostBlock({ host, stats }: { host: User; stats: UserStats }) {
   return (
     <Link
       href={`/u/${host.handle}`}
@@ -122,15 +99,6 @@ export function HostBlock({
           <span className="truncate">{host.name}</span>
           <VerifiedBadges user={host} />
         </p>
-        {(friend || mutual.length > 0) && (
-          <p className="text-xs font-medium text-brand-700">
-            {friend
-              ? "Your friend"
-              : `${mutual.length} mutual friend${mutual.length === 1 ? "" : "s"}: ${mutual
-                  .map((u) => u.name.split(" ")[0])
-                  .join(", ")}`}
-          </p>
-        )}
       </div>
       <p className="text-right text-sm text-soft">
         <span className="font-semibold text-ink">
@@ -146,113 +114,6 @@ export function HostBlock({
         )}
       </p>
     </Link>
-  );
-}
-
-// Shown instead of the details when the viewer isn't in the host's circle.
-export function LockedParty({
-  activity,
-  host,
-  hostStats,
-  mutual,
-  viewer,
-  request,
-}: {
-  activity: Activity;
-  host: User;
-  hostStats: UserStats;
-  mutual: User[];
-  viewer: User | null;
-  request: FriendRequest | null;
-}) {
-  const [sent, setSent] = useState(false);
-  const hostFirstName = host.name.split(" ")[0];
-  const loginHref = `/login?next=${encodeURIComponent(`/party/${activity.id}`)}`;
-
-  const addFriend = async () => {
-    setSent(true);
-    const result = await sendFriendRequest(host.id);
-    if (!result.ok) {
-      setSent(false);
-      toast(result.message);
-      return;
-    }
-    toast(`Friend request sent to ${host.name}`);
-  };
-
-  const accept = async (requestId: string) => {
-    const result = await acceptFriendRequest(requestId);
-    if (!result.ok) toast(result.message);
-  };
-
-  let action;
-  if (!viewer) {
-    action = (
-      <Link href={loginHref} className={buttonClass("primary", "w-full")}>
-        Log in to check your access
-      </Link>
-    );
-  } else if (!request) {
-    action = (
-      <Button className="w-full" disabled={sent} onClick={addFriend}>
-        {sent ? "Friend request sent" : `Add ${hostFirstName} as a friend`}
-      </Button>
-    );
-  } else if (request.fromId === viewer.id) {
-    action = (
-      <Button disabled className="w-full">
-        Friend request sent
-      </Button>
-    );
-  } else {
-    action = (
-      <Button className="w-full" onClick={() => accept(request.id)}>
-        Accept {hostFirstName}&apos;s friend request
-      </Button>
-    );
-  }
-
-  return (
-    <div className="pb-12 lg:px-8 lg:pt-6">
-      <div className="relative overflow-hidden rounded-b-[2rem] lg:rounded-[2rem]">
-        <Cover
-          activity={activity}
-          className="h-64 w-full scale-110 blur-2xl lg:h-80"
-        />
-        <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-black/40 text-white">
-          <span className="flex h-16 w-16 animate-pop items-center justify-center rounded-full border border-white/40 bg-white/20 backdrop-blur-md">
-            <LockIcon className="h-7 w-7" />
-          </span>
-          <VisibilityBadge visibility={activity.visibility} />
-        </div>
-        <div className="absolute top-0 left-0 p-3">
-          <BackButton />
-        </div>
-      </div>
-      <div className="stagger mx-auto max-w-xl space-y-5 px-4 pt-6 text-center">
-        <h1 className="text-3xl font-extrabold tracking-tight text-ink">
-          This is a private plan
-        </h1>
-        <p className="text-soft">
-          {activity.visibility === "friends"
-            ? `Only ${hostFirstName}'s friends can see the details and join.`
-            : `Only ${hostFirstName}'s friends and their friends can see the details and join.`}{" "}
-          Ask {hostFirstName} to add you, or to send you their invite link.
-        </p>
-        <p className="text-sm font-medium text-body">
-          {formatDateTime(activity.startsAt)} · {activity.city}
-        </p>
-        <div className="text-left">
-          <HostBlock
-            host={host}
-            stats={hostStats}
-            mutual={mutual}
-            friend={false}
-          />
-        </div>
-        {action}
-      </div>
-    </div>
   );
 }
 

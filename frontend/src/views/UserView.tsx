@@ -19,10 +19,22 @@ import { now } from "@/lib/time";
 import { IS_PRODUCTION } from "@/lib/env";
 import { toast } from "@/lib/toast";
 import type { ActivityCardItem, EarningsRow, PayoutStage } from "@/lib/types";
+import { type ErrorCode, type Result } from "@/api";
 import { UserHeader } from "@/views/UserHeader";
-import { failed, FriendsPanel, LIST_GRID } from "@/views/UserFriends";
 
-type Tab = "hosting" | "joined" | "liked" | "past" | "friends";
+type Tab = "hosting" | "joined" | "liked" | "past";
+
+const LIST_GRID = "stagger-fade grid grid-cols-1 gap-3 lg:grid-cols-2 2xl:grid-cols-3";
+
+const TRANSIENT = new Set<ErrorCode>(["NETWORK", "SERVER", "RATE_LIMITED"]);
+
+// Buttons on a profile have no room for an inline failure state, so a failed
+// action tells the user once; the screen refetches to whatever is true.
+function failed(result: Result<unknown>): boolean {
+  if (result.ok) return false;
+  toast(TRANSIENT.has(result.code) ? result.message : "That didn't go through. Try again.");
+  return true;
+}
 
 const TEXT_LINK = "inline-flex min-h-11 items-center text-brand-700 hover:underline";
 
@@ -92,7 +104,6 @@ export function UserView({ handle }: { handle: string }) {
   const shownTab = useDeferredValue(tab);
 
   const viewer = session?.user ?? null;
-  const autoAccept = session?.dev.autoAcceptFriends ?? false;
   // proxy.ts redirects /u/me before it renders; this covers a session that
   // expired while the tab was open.
   const needsLogin = handle === "me" && error?.code === "NOT_LOGGED_IN";
@@ -138,9 +149,9 @@ export function UserView({ handle }: { handle: string }) {
     );
   }
 
-  const { user: profile, isOwn, relationship, friends } = data;
+  const { user: profile, isOwn, relationship } = data;
   const firstName = profile.name.split(" ")[0];
-  const lists: Record<Exclude<Tab, "friends" | "liked">, ActivityCardItem[]> = {
+  const lists: Record<Exclude<Tab, "liked">, ActivityCardItem[]> = {
     hosting: data.hosting,
     joined: data.joined,
     past: data.past,
@@ -148,7 +159,7 @@ export function UserView({ handle }: { handle: string }) {
   const { tickets, interested, earnings } = data;
 
   const who = isOwn ? "You haven't" : `${firstName} hasn't`;
-  const empty: Record<Exclude<Tab, "friends" | "liked">, { emoji: string; title: string }> = {
+  const empty: Record<Exclude<Tab, "liked">, { emoji: string; title: string }> = {
     hosting: { emoji: "📣", title: `${who} got anything coming up to host` },
     joined: data.joinedHidden
       ? { emoji: "🙈", title: `${data.user.name} keeps their plans private` }
@@ -161,7 +172,6 @@ export function UserView({ handle }: { handle: string }) {
     { value: "joined", label: "Joined", count: lists.joined.length },
     ...(isOwn ? [{ value: "liked" as const, label: "Liked", count: interested.length }] : []),
     { value: "past", label: "Past", count: lists.past.length },
-    { value: "friends", label: "Friends", count: friends.length },
   ];
 
   const logOutAndLeave = async () => {
@@ -180,9 +190,7 @@ export function UserView({ handle }: { handle: string }) {
   };
 
   let panel;
-  if (shownTab === "friends") {
-    panel = <FriendsPanel profile={data} viewer={viewer} autoAccept={autoAccept} />;
-  } else if (shownTab === "liked") {
+  if (shownTab === "liked") {
     panel =
       interested.length === 0 ? (
         <EmptyState
@@ -266,7 +274,6 @@ export function UserView({ handle }: { handle: string }) {
         <UserHeader
           data={data}
           viewer={viewer}
-          autoAccept={autoAccept}
           blocking={blocking && !confirmBlock}
           onLogOut={logOutAndLeave}
           onBlock={() => (relationship.blocked ? block() : setConfirmBlock(true))}
@@ -316,9 +323,8 @@ export function UserView({ handle }: { handle: string }) {
             title={`Block ${profile.name}?`}
           >
             <p className="text-sm text-soft">
-              They won&apos;t be able to see your plans or send you friend
-              requests, and you won&apos;t see theirs. You can unblock them from
-              Settings.
+              They won&apos;t be able to see your plans or join them, and you
+              won&apos;t see theirs. You can unblock them from Settings.
             </p>
             <div className="mt-5 flex flex-col gap-2">
               <Button onClick={block} loading={blocking}>

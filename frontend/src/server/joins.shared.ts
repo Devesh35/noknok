@@ -2,12 +2,10 @@ import "server-only";
 import type { ClientSession } from "mongoose";
 import { breakdownFor } from "@/lib/fees";
 import { HOUR_MS } from "@/lib/time";
-import { canSee, friendIds } from "@/lib/visibility";
 import { audit } from "@/server/audit";
 import { devSettings, now, nowDate } from "@/server/clock";
 import { connectDb, withTx } from "@/server/db";
 import { rupees } from "@/server/dto";
-import { graphFor } from "@/server/friends";
 import {
   ActivityModel,
   InterestedModel,
@@ -76,8 +74,8 @@ export async function explainNoSpot(activityId: string): Promise<never> {
   fail("FULL", "This plan is full");
 }
 
-// Everyone who should hear that someone is going: the joiner, the host, and
-// friends who can see the plan. Runs after the transaction committed.
+// Everyone who should hear that someone is going: the joiner and the host.
+// Runs after the transaction committed.
 export async function afterJoinGoing(activity: ActivityDoc, userId: string): Promise<void> {
   // Count real tickets: goingCount can briefly include spots that parallel
   // losing attempts took and are about to release.
@@ -100,19 +98,6 @@ export async function afterJoinGoing(activity: ActivityDoc, userId: string): Pro
     `${goingCount}/${activity.capacity} spots are taken.`,
     `/host/${activity._id}`,
   );
-  const graph = await graphFor([userId, activity.hostId]);
-  const friends = friendIds(graph, userId);
-  const friendGraph = await graphFor([...friends, activity.hostId]);
-  for (const friendId of friends) {
-    if (friendId === activity.hostId || !canSee(friendId, activity, friendGraph)) continue;
-    await notify(
-      friendId,
-      "friend_joined",
-      `${user.name} is going to ${activity.title}`,
-      "Tap to see the plan and join them.",
-      `/party/${activity._id}`,
-    );
-  }
 }
 
 // Flips a join to going inside a transaction. The caller already holds the

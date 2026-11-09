@@ -7,7 +7,6 @@ import type {
   JoinStatus,
   Setting,
   UserSettings,
-  Visibility,
   WaitlistMode,
 } from "@/lib/types";
 
@@ -110,7 +109,6 @@ export interface ActivityDoc {
   priceP: number;
   upiId?: string;
   capacity: number;
-  visibility: Visibility;
   tags: string[];
   status: "active" | "cancelled";
   waitlistMode: WaitlistMode;
@@ -150,7 +148,6 @@ const activitySchema = new Schema<ActivityDoc>(
     priceP: { type: Number, default: 0 },
     upiId: String,
     capacity: { type: Number, required: true },
-    visibility: { type: String, required: true },
     tags: { type: [String], default: [] },
     status: { type: String, default: "active" },
     waitlistMode: { type: String, default: "auto" },

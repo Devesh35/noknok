@@ -2,7 +2,6 @@ import "server-only";
 import type {
   Activity,
   AppNotification,
-  FriendRequest,
   Join,
   Me,
   Review,
@@ -10,7 +9,6 @@ import type {
 } from "@/lib/types";
 import type {
   ActivityDoc,
-  FriendRequestDoc,
   JoinDoc,
   NotificationDoc,
   ReviewDoc,
@@ -48,7 +46,8 @@ export function toMe(doc: UserDoc): Me {
       email: doc.settings.email,
       sms: doc.settings.sms,
       whatsapp: doc.settings.whatsapp,
-      joinedVisibility: doc.settings.joinedVisibility,
+      // "friends" predates the removal of friends: treat it as the private option.
+      joinedVisibility: doc.settings.joinedVisibility === "everyone" ? "everyone" : "nobody",
     },
     blockedIds: doc.blockedIds,
   };
@@ -56,35 +55,30 @@ export function toMe(doc: UserDoc): Me {
 
 export interface ActivityOptions {
   includeInviteToken?: boolean;
-  // The viewer may not open this plan: where it is and what it says stay hidden.
-  locked?: boolean;
 }
 
 export function toActivity(doc: ActivityDoc, options: ActivityOptions = {}): Activity {
-  const locked = options.locked ?? false;
   const [lng, lat] = doc.location?.coordinates ?? [undefined, undefined];
   return {
     id: doc._id,
-    // The lock page shows only when, which city and who hosts.
-    title: locked ? "A private plan" : doc.title,
+    title: doc.title,
     category: doc.category,
     subcategory: doc.subcategory,
-    description: locked ? "" : doc.description,
+    description: doc.description,
     hostId: doc.hostId,
-    coverUrl: locked ? undefined : doc.coverUrl,
-    venueName: locked ? "" : doc.venueName,
-    address: locked ? "" : doc.address,
+    coverUrl: doc.coverUrl,
+    venueName: doc.venueName,
+    address: doc.address,
     city: doc.city,
-    area: locked ? undefined : doc.area,
-    lat: locked ? undefined : lat,
-    lng: locked ? undefined : lng,
+    area: doc.area,
+    lat,
+    lng,
     startsAt: iso(doc.startsAt),
     endsAt: iso(doc.endsAt),
     priceP: doc.priceP,
     upiId: doc.upiId,
     capacity: doc.capacity,
-    visibility: doc.visibility,
-    tags: locked ? [] : doc.tags,
+    tags: doc.tags,
     status: doc.status,
     waitlistMode: doc.waitlistMode,
     refundCutoffHours: doc.refundCutoffHours,
@@ -113,16 +107,6 @@ export function toJoin(doc: JoinDoc): Join {
     refundedP: doc.refundedP,
     invitedBy: doc.invitedBy,
     checkedInAt: doc.checkedInAt ? iso(doc.checkedInAt) : undefined,
-  };
-}
-
-export function toFriendRequest(doc: FriendRequestDoc): FriendRequest {
-  return {
-    id: doc._id,
-    fromId: doc.fromId,
-    toId: doc.toId,
-    status: doc.status,
-    createdAt: iso(doc.createdAt),
   };
 }
 

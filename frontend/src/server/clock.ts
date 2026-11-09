@@ -8,7 +8,6 @@ const CACHE_MS = 2000;
 let cached: { at: number; value: DevSettings } | null = null;
 
 const DEFAULTS: DevSettings = {
-  autoAcceptFriends: false,
   feeModel: "joiner",
   feePercent: 5,
   timeOffsetMs: 0,
@@ -18,7 +17,6 @@ const DEFAULTS: DevSettings = {
 function toSettings(doc: DevSettingsDoc | null): DevSettings {
   if (!doc) return DEFAULTS;
   return {
-    autoAcceptFriends: doc.autoAcceptFriends,
     feeModel: doc.feeModel,
     feePercent: doc.feePercent,
     timeOffsetMs: doc.timeOffsetMs,

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { Avatar, AvatarStack } from "@/components/Avatar";
-import { CategoryBadge, VisibilityBadge } from "@/components/Badge";
+import { CategoryBadge } from "@/components/Badge";
 import { Button, buttonClass } from "@/components/Button";
 import { CalendarIcon, MapPinIcon } from "@/components/icons";
 import { VenueMapStatic } from "@/components/VenueMapStatic";
@@ -43,7 +43,6 @@ export function PartyHeader({
           category={activity.category}
           subcategory={activity.subcategory}
         />
-        <VisibilityBadge visibility={activity.visibility} />
         {inviter && (
           <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-600/10 px-2.5 py-1 text-xs font-semibold text-brand-700">
             <Avatar user={inviter} size="sm" className="h-4 w-4 ring-0" />
@@ -120,21 +119,16 @@ export function PartyHeader({
 export function PartyBody({
   activity,
   attendees,
-  friends,
   spotsLeft,
   live,
   waitlistNote,
-  hostFriend,
 }: {
   activity: Activity;
   attendees: User[];
-  friends: User[];
   spotsLeft: number;
   live: boolean;
   // Shown only to viewers who could join the waitlist; null hides it.
   waitlistNote: string | null;
-  // The host's first name when the viewer is their friend.
-  hostFriend: string | null;
 }) {
   const [expanded, setExpanded] = useState(false);
   const isLong = activity.description.length > LONG_DESCRIPTION;
@@ -161,18 +155,6 @@ export function PartyBody({
               ` · ${activity.interestedCount} interested`}
           </p>
         </div>
-        {friends.length > 0 && (
-          <p className="text-sm font-medium text-brand-700">
-            {friends.map((f) => f.name.split(" ")[0]).join(", ")}{" "}
-            {friends.length === 1 ? "is" : "are"} in. You know{" "}
-            {friends.length === 1 ? "someone" : "people"} here.
-          </p>
-        )}
-        {friends.length === 0 && hostFriend && (
-          <p className="text-sm font-medium text-brand-700">
-            Hosted by your friend {hostFriend}.
-          </p>
-        )}
         <div
           role="progressbar"
           aria-label="Spots filled"

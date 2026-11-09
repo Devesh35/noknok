@@ -12,12 +12,10 @@ import {
   PencilIcon,
   SettingsIcon,
   StarIcon,
-  UsersIcon,
 } from "@/components/icons";
 import { Sheet } from "@/components/Sheet";
 import { VerifiedBadges } from "@/components/UserBits";
 import type { User } from "@/lib/types";
-import { FriendAction, relationshipOf } from "@/views/UserFriends";
 import type { useProfile } from "@/api";
 
 type Profile = NonNullable<ReturnType<typeof useProfile>["data"]>;
@@ -25,7 +23,6 @@ type Profile = NonNullable<ReturnType<typeof useProfile>["data"]>;
 interface UserHeaderProps {
   data: Profile;
   viewer: User | null;
-  autoAccept: boolean;
   blocking: boolean;
   onLogOut: () => void;
   onBlock: () => void;
@@ -70,13 +67,12 @@ function CoverArt() {
 export function UserHeader({
   data,
   viewer,
-  autoAccept,
   blocking,
   onLogOut,
   onBlock,
   onReport,
 }: UserHeaderProps) {
-  const { user: profile, stats, isOwn, relationship, friends, mutual } = data;
+  const { user: profile, stats, isOwn, relationship } = data;
   const [menu, setMenu] = useState(false);
 
   const statRows: Stat[] = [
@@ -84,11 +80,6 @@ export function UserHeader({
       label: "Hosted",
       value: String(stats.hostedCount),
       icon: <HomeIcon className="h-6 w-6 text-brand-700" fill="currentColor" strokeWidth={0} />,
-    },
-    {
-      label: "Friends",
-      value: String(friends.length),
-      icon: <UsersIcon className="h-6 w-6 text-success" />,
     },
     {
       label: "Rating",
@@ -107,26 +98,13 @@ export function UserHeader({
     action();
   };
 
-  // Primary action: always visible. The rest live behind "…" on desktop and
-  // sit next to the primary on phones.
-  const primary = isOwn ? (
+  // Own profile: Edit up front, the rest behind "…". Someone else's profile:
+  // only the "…" menu (block, report).
+  const primary = isOwn && (
     <Link href="/settings" className={buttonClass("primary", "flex-1 md:flex-none md:px-5")}>
       <PencilIcon className="h-4 w-4" />
       Edit
     </Link>
-  ) : (
-    !relationship.blocked && (
-      <FriendAction
-        viewer={viewer}
-        other={profile}
-        relationship={
-          viewer
-            ? relationshipOf(viewer.id, relationship.isFriend, relationship.request)
-            : { kind: "none" }
-        }
-        autoAccept={autoAccept}
-      />
-    )
   );
   const secondaryMobile = isOwn ? (
     <Button variant="secondary" onClick={onLogOut}>
@@ -202,14 +180,8 @@ export function UserHeader({
         <p className="mt-3 max-w-2xl text-[clamp(1rem,4vw,1.125rem)] text-body">
           {profile.bio || (isOwn ? "New on NokNok 👋" : `${profile.name.split(" ")[0]} is new on NokNok 👋`)}
         </p>
-        {mutual.length > 0 && (
-          <p className="mt-1 text-sm font-medium text-brand-700">
-            {mutual.length} mutual friend{mutual.length === 1 ? "" : "s"}:{" "}
-            {mutual.map((u) => u.name.split(" ")[0]).join(", ")}
-          </p>
-        )}
 
-        <dl className="mt-5 grid grid-cols-4 divide-x divide-line rounded-[1.5rem] border border-line bg-surface/50 py-4">
+        <dl className="mt-5 grid grid-cols-3 divide-x divide-line rounded-[1.5rem] border border-line bg-surface/50 py-4">
           {statRows.map((stat) => (
             <div
               key={stat.label}

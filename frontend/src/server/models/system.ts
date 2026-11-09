@@ -175,7 +175,6 @@ export interface DevSettingsDoc extends DevSettings {
 const devSettingsSchema = new Schema<DevSettingsDoc>(
   {
     _id: { type: String, required: true },
-    autoAcceptFriends: { type: Boolean, default: false },
     feeModel: { type: String, default: "joiner" },
     feePercent: { type: Number, default: 5 },
     timeOffsetMs: { type: Number, default: 0 },

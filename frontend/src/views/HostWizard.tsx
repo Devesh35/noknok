@@ -21,10 +21,8 @@ import {
   CloseIcon,
   MapPinIcon,
   PencilIcon,
-  UsersIcon,
 } from "@/components/icons";
 import { Skeleton } from "@/components/Skeleton";
-import { VISIBILITY_META } from "@/lib/activity";
 import { breakdownFor } from "@/lib/fees";
 import { formatDateTime, formatInr, formatTime } from "@/lib/format";
 import { toast } from "@/lib/toast";
@@ -331,17 +329,6 @@ function WizardForm({
                   <MapPinIcon className="h-5 w-5 shrink-0 text-location" />
                   <span className="text-body">
                     {preview.venueName} · {preview.city}
-                  </span>
-                </p>
-                <p className={summaryRow}>
-                  <UsersIcon className="h-5 w-5 shrink-0 text-brand-700" />
-                  <span className="min-w-0 flex-1">
-                    <span className="block text-xs text-muted">
-                      Who can join
-                    </span>
-                    <span className="block text-body">
-                      {VISIBILITY_META[preview.visibility].label}
-                    </span>
                   </span>
                 </p>
                 <p className={summaryRow}>

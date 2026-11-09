@@ -69,10 +69,9 @@ export interface ActivityPreview {
   title: string;
   description: string;
   coverUrl?: string;
-  isPrivate: boolean;
 }
 
-// For link previews: private plans get generic metadata.
+// For link previews.
 export async function getActivityPreview(id: string): Promise<ActivityPreview | null> {
   const activity = await activityById(id);
   if (!activity) return null;
@@ -80,7 +79,6 @@ export async function getActivityPreview(id: string): Promise<ActivityPreview | 
     title: activity.title,
     description: `${activity.venueName}, ${activity.city}. ${activity.description}`,
     coverUrl: activity.coverUrl,
-    isPrivate: activity.visibility !== "open",
   };
 }
 
@@ -232,7 +230,6 @@ export async function createQuickPlan(me: UserDoc, input: QuickPlanInput): Promi
       endsAt: new Date(Date.parse(input.startsAt) + QUICK_PLAN_HOURS * HOUR_MS).toISOString(),
       priceP: 0,
       capacity: input.need,
-      visibility: "open",
       setting: "outdoor",
       beginnerFriendly: true,
       tags: [],

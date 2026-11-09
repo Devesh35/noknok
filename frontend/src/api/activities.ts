@@ -15,8 +15,7 @@ import type {
 
 export type { ActivityInput, ActivityListQuery, QuickPlanInput };
 
-// Discover list. Filters are applied on the server; `locked` items are the
-// ones the viewer can't open and are included only with includeLocked.
+// Discover list. Filters are applied on the server.
 // `categories` are the ones with plans under the other filters.
 export function useActivities(query: Partial<ActivityListQuery>, keepPrevious = false) {
   return useApi<{ items: ActivityCardItem[]; categories: Category[] }>("/activities", query, {

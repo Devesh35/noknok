@@ -73,7 +73,6 @@ async function plan(hostId: string, capacity: number, priceP = 0, upiId?: string
     priceP,
     upiId,
     capacity,
-    visibility: "open",
     inviteToken: `inv${seq}`,
     shortCode: `CODE${seq}`,
   });

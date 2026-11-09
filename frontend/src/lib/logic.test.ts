@@ -1,55 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { breakdownForPrice, priceBreakdown, ticketFromTotal } from "@/lib/fees";
-import type { FriendRequest, Join } from "@/lib/types";
-import { buildGraph, canSee, mutualFriendIds } from "@/lib/visibility";
+import type { Join } from "@/lib/types";
 import { joinsToPromote, waitlistPosition } from "@/lib/waitlist";
-
-function friendship(fromId: string, toId: string, status: FriendRequest["status"] = "accepted") {
-  return { id: `${fromId}-${toId}`, fromId, toId, status, createdAt: "" };
-}
-
-describe("visibility", () => {
-  // me - friend - host, and a stranger with no links
-  const graph = buildGraph([
-    friendship("me", "friend"),
-    friendship("friend", "host"),
-    friendship("stranger", "host", "pending"),
-  ]);
-  const by = (visibility: "open" | "friends" | "friends_of_friends") => ({
-    hostId: "host",
-    visibility,
-  });
-
-  it("lets anyone see open activities, logged in or not", () => {
-    expect(canSee(null, by("open"), graph)).toBe(true);
-    expect(canSee("stranger", by("open"), graph)).toBe(true);
-  });
-
-  it("limits friends-only activities to the host's friends", () => {
-    expect(canSee("friend", by("friends"), graph)).toBe(true);
-    expect(canSee("me", by("friends"), graph)).toBe(false);
-    expect(canSee(null, by("friends"), graph)).toBe(false);
-  });
-
-  it("extends friends-of-friends to people who share a friend with the host", () => {
-    expect(canSee("me", by("friends_of_friends"), graph)).toBe(true);
-    expect(canSee("stranger", by("friends_of_friends"), graph)).toBe(false);
-    expect(mutualFriendIds(graph, "me", "host")).toEqual(["friend"]);
-  });
-
-  it("ignores pending requests", () => {
-    expect(canSee("stranger", by("friends"), graph)).toBe(false);
-  });
-
-  it("always shows the host their own activity", () => {
-    expect(canSee("host", by("friends"), graph)).toBe(true);
-  });
-
-  it("lets an invite link through any tier, even when logged out", () => {
-    expect(canSee("stranger", by("friends"), graph, true)).toBe(true);
-    expect(canSee(null, by("friends"), graph, true)).toBe(true);
-  });
-});
 
 describe("fees", () => {
   it("adds the fee and GST on top of the ticket in the joiner model", () => {

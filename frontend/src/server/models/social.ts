@@ -1,31 +1,7 @@
 import "server-only";
-import mongoose, { Schema } from "mongoose";
+import { Schema } from "mongoose";
 import { model, opts } from "@/server/models/base";
 import type { NotificationType } from "@/lib/types";
-
-// ---------- friend_requests ----------
-
-export interface FriendRequestDoc {
-  _id: string;
-  fromId: string;
-  toId: string;
-  status: "pending" | "accepted";
-  createdAt: Date;
-  updatedAt: Date;
-}
-
-const friendRequestSchema = new Schema<FriendRequestDoc>(
-  {
-    _id: { type: String, required: true },
-    fromId: { type: String, required: true },
-    toId: { type: String, required: true },
-    status: { type: String, default: "pending" },
-  },
-  { ...opts, collection: "friend_requests" },
-);
-friendRequestSchema.index({ fromId: 1, toId: 1 }, { unique: true });
-friendRequestSchema.index({ toId: 1, status: 1 });
-export const FriendRequestModel = model<FriendRequestDoc>("FriendRequest", friendRequestSchema);
 
 // ---------- notifications ----------
 

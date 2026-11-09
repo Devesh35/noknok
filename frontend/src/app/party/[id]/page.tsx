@@ -8,14 +8,11 @@ import { PartyView } from "@/views/PartyView";
 const FALLBACK_DESCRIPTION = "A plan on NokNok. See who's going and join in.";
 
 // Server-rendered title, description and image so a shared /party/:id link
-// gets a preview card. Private plans don't leak their details into previews.
+// gets a preview card.
 export async function generateMetadata({ params }: PageProps<"/party/[id]">): Promise<Metadata> {
   const { id } = await params;
   const preview = await getActivityPreview(id);
   if (!preview) return { title: "Activity on NokNok", description: FALLBACK_DESCRIPTION };
-  if (preview.isPrivate) {
-    return { title: "A private plan", description: "You've been invited to a plan on NokNok." };
-  }
   // Short and never empty: a plan with a blank description still gets one.
   const description =
     preview.description.trim().replace(/\s+/g, " ").slice(0, 160) || FALLBACK_DESCRIPTION;

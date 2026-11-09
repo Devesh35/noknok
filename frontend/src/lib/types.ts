@@ -4,8 +4,6 @@ import type { Handoff, PaymentEnv, PaymentProvider, UpiPayee } from "@/lib/payme
 // src/server/, the client reads them through src/api/. Money is integer paise
 // (fields end in P); dates are UTC ISO strings.
 
-export type Visibility = "friends" | "friends_of_friends" | "open";
-
 // What the plan is about. Indoor/outdoor and similar are attributes of an
 // activity (see Activity.setting), not categories.
 export type Category =
@@ -66,7 +64,7 @@ export interface UserSettings {
   email: boolean;
   sms: boolean;
   whatsapp: boolean;
-  joinedVisibility: "everyone" | "friends" | "nobody";
+  joinedVisibility: "everyone" | "nobody";
 }
 
 // The logged-in user's own view of themselves.
@@ -107,7 +105,6 @@ export interface Activity {
   // Set when joiners pay the host directly by UPI (full amount, no platform fee).
   upiId?: string;
   capacity: number;
-  visibility: Visibility;
   tags: string[];
   status: "active" | "cancelled";
   waitlistMode: WaitlistMode;
@@ -160,28 +157,17 @@ export interface PriceBreakdown {
 
 // ---------- Social ----------
 
-export interface FriendRequest {
-  id: string;
-  fromId: string;
-  toId: string;
-  status: "pending" | "accepted";
-  createdAt: string;
-}
-
 export type NotificationType =
   | "joined"
   | "new_joiner"
   | "joiner_left"
   | "plan_updated"
-  | "friend_request"
-  | "friend_accepted"
   | "cancelled"
   | "refund"
   | "waitlist_promoted"
   | "waitlist_request"
   | "reminder"
   | "review"
-  | "friend_joined"
   | "needs_people"
   | "payment_failed";
 
@@ -209,7 +195,6 @@ export interface Review {
 // ---------- Dev knobs (the /dev page) ----------
 
 export interface DevSettings {
-  autoAcceptFriends: boolean;
   feeModel: FeeModel;
   feePercent: number;
   timeOffsetMs: number;
@@ -231,14 +216,11 @@ export interface SessionDto {
   upi: UpiPayee | null;
 }
 
-// One card in a list. The server decides what the viewer may see: a locked
-// activity has its description, address and coordinates blanked.
+// One card in a list.
 export interface ActivityCardItem {
   activity: Activity;
   host: User;
   attendees: User[]; // first few people going, for the faces
-  friends: User[]; // the viewer's friends going or hosting
-  locked: boolean;
   myJoin: Join | null;
   waitlistPosition: number; // 0 unless myJoin is waitlisted
   interested: boolean;
@@ -265,16 +247,11 @@ export interface ActivityDetail {
   breakdown: PriceBreakdown;
   refundable: boolean;
   viewer: {
-    canView: boolean;
     // The live join (pending/going/waitlisted), or the host_cancelled one so
     // the refund can be shown. Never a "left" or "expired" join.
     join: Join | null;
     waitlistPosition: number;
     interested: boolean;
-    friendsGoing: User[];
-    mutualWithHost: User[];
-    isFriendOfHost: boolean;
-    friendRequest: FriendRequest | null;
     review: Review | null;
     invite: InviteState | null;
   };
@@ -295,23 +272,14 @@ export interface TicketDto {
   activity: Activity;
 }
 
-export interface FriendRequestWithUser {
-  request: FriendRequest;
-  other: User; // the person who isn't the viewer
-}
-
 // GET /api/users/:handle  ("me" for the viewer's own profile)
 export interface ProfileDto {
   user: User;
   stats: UserStats;
   isOwn: boolean;
   relationship: {
-    isFriend: boolean;
-    request: FriendRequest | null;
     blocked: boolean;
   };
-  friends: User[];
-  mutual: User[];
   hosting: ActivityCardItem[];
   // Empty when the profile's joinedVisibility hides the list from this viewer.
   joined: ActivityCardItem[];
@@ -320,18 +288,12 @@ export interface ProfileDto {
   // Own profile only.
   interested: ActivityCardItem[];
   tickets: TicketDto[];
-  incomingRequests: FriendRequestWithUser[];
-  outgoingRequests: FriendRequestWithUser[];
   earnings: EarningsRow[];
 }
 
 // GET /api/users?q=
 export interface PersonResult {
   user: User;
-  isFriend: boolean;
-  mutualCount: number;
-  // Pending request in either direction, so the UI can show "Requested" / Accept.
-  request: FriendRequest | null;
 }
 
 // GET /api/host

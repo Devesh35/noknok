@@ -1,19 +1,12 @@
 import "server-only";
 import { breakdownFor } from "@/lib/fees";
 import type { ActivityDetail } from "@/lib/types";
-import { friendIds, isFriend, mutualFriendIds } from "@/lib/visibility";
 import { accessFor, canView, LIVE_STATUSES } from "@/server/access";
 import { activityById } from "@/server/activities";
 import { viewerKey } from "@/server/auth";
 import { devSettings } from "@/server/clock";
-import {
-  toActivity,
-  toFriendRequest,
-  toJoin,
-  toReview,
-  toUser,
-} from "@/server/dto";
-import { requestBetween, usersByIds } from "@/server/friends";
+import { toActivity, toJoin, toReview, toUser } from "@/server/dto";
+import { usersByIds } from "@/server/users.shared";
 import { isRefundable } from "@/server/joins.shared";
 import {
   InterestedModel,
@@ -38,8 +31,7 @@ async function viewerJoin(activityId: string, userId: string) {
   return joins.find((j) => j.status !== "host_cancelled") ?? joins[0] ?? null;
 }
 
-// The party page. A plan the viewer may not open still comes back, redacted,
-// so the page can show the lock and the invite prompt.
+// The party page. A plan by someone blocked either way is not found.
 export async function activityDetail(
   id: string,
   viewer: UserDoc | null,
@@ -56,7 +48,6 @@ export async function activityDetail(
     myJoin,
     interested,
     invite,
-    request,
     review,
     hostStats,
   ] = await Promise.all([
@@ -68,14 +59,13 @@ export async function activityDetail(
     viewerId ? viewerJoin(id, viewerId) : null,
     viewerId ? InterestedModel.exists({ _id: `${viewerId}:${id}` }) : null,
     InviteOpenModel.findById(`${key}:${id}`).lean(),
-    viewerId && viewerId !== activity.hostId
-      ? requestBetween(viewerId, activity.hostId)
-      : null,
     viewerId
       ? ReviewModel.findOne({ activityId: id, userId: viewerId }).lean()
       : null,
     userStats(activity.hostId),
   ]);
+
+  if (!canView(access, activity)) fail("NOT_FOUND", "This plan no longer exists");
 
   let waitlistPosition = 0;
   if (myJoin?.status === "waitlisted") {
@@ -88,18 +78,9 @@ export async function activityDetail(
   }
 
   const goingIds = going.map((j) => j.userId);
-  const goingSet = new Set(goingIds);
-  const myFriends = viewerId ? friendIds(access.graph, viewerId) : [];
-  // The host has no "mutual friends" with themself.
-  const mutualIds =
-    viewerId && viewerId !== activity.hostId
-      ? mutualFriendIds(access.graph, viewerId, activity.hostId)
-      : [];
   const users = await usersByIds([
     activity.hostId,
     ...goingIds,
-    ...myFriends,
-    ...mutualIds,
     ...(invite?.refId ? [invite.refId] : []),
   ]);
   const inviter = invite?.refId ? users.get(invite.refId) : undefined;
@@ -126,30 +107,19 @@ export async function activityDetail(
       .filter((u): u is UserDoc => u !== undefined)
       .map(toUser);
 
-  const canViewIt = canView(access, activity);
   return {
     activity: toActivity(activity, {
-      locked: !canViewIt,
       includeInviteToken: viewerId === activity.hostId,
     }),
     host: hostUser,
     hostStats,
-    attendees: canViewIt ? pick(goingIds) : [],
+    attendees: pick(goingIds),
     breakdown: breakdownFor(activity, dev.feeModel, dev.feePercent),
     refundable: isRefundable(activity),
     viewer: {
-      canView: canViewIt,
       join: myJoin ? toJoin(myJoin) : null,
       waitlistPosition,
       interested: interested !== null,
-      friendsGoing: pick(
-        myFriends.filter((uid) => uid === activity.hostId || goingSet.has(uid)),
-      ),
-      mutualWithHost: pick(mutualIds),
-      isFriendOfHost: viewerId
-        ? isFriend(access.graph, viewerId, activity.hostId)
-        : false,
-      friendRequest: request ? toFriendRequest(request) : null,
       review: review ? toReview(review) : null,
       invite: invite
         ? {
