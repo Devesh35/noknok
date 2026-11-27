@@ -175,7 +175,7 @@ export function AuthFlow() {
   const heading = HEADINGS[step];
 
   return (
-    <div className="stagger mx-auto w-full max-w-md px-4 py-8 md:my-12 md:rounded-3xl md:border md:border-line md:bg-surface/60 md:p-8 md:shadow-xl md:shadow-brand-600/10 md:backdrop-blur-xl">
+    <div className="stagger mx-auto w-full max-w-md px-4 py-8 md:my-12 md:rounded-[2rem] md:border md:border-line md:bg-surface/60 md:p-8 md:shadow-xl md:shadow-brand-600/10 md:backdrop-blur-xl">
       <Logo className="text-2xl md:hidden" />
       <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-ink md:mt-0">
         {heading.title}

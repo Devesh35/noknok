@@ -1,15 +1,14 @@
 import type { User } from "@/lib/types";
 
-// Flat card stock from the paper cutout palette.
 const COLORS = [
-  "bg-brand-600",
-  "bg-mint",
-  "bg-sky",
-  "bg-rose",
-  "bg-sun",
-  "bg-forest",
-  "bg-brand-700",
-  "bg-coral",
+  "bg-linear-to-br from-violet-500 to-fuchsia-500",
+  "bg-linear-to-br from-emerald-400 to-teal-600",
+  "bg-linear-to-br from-sky-400 to-indigo-500",
+  "bg-linear-to-br from-rose-400 to-pink-600",
+  "bg-linear-to-br from-amber-400 to-orange-500",
+  "bg-linear-to-br from-teal-400 to-cyan-600",
+  "bg-linear-to-br from-indigo-400 to-violet-600",
+  "bg-linear-to-br from-pink-400 to-rose-500",
 ];
 
 const SIZES = {

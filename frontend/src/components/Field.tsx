@@ -5,7 +5,7 @@ import {
 } from "react";
 
 const CONTROL =
-  "min-h-11 w-full rounded-2xl border bg-surface px-3 text-base text-ink shadow-cut-sm outline-none transition duration-200 placeholder:text-faint focus:border-brand-600 focus:bg-surface-hi focus:ring-4 focus:ring-brand-600/15";
+  "min-h-11 w-full rounded-2xl border bg-surface/70 px-3 text-base text-ink shadow-sm outline-none transition duration-200 placeholder:text-faint focus:border-brand-600 focus:bg-surface-hi focus:ring-4 focus:ring-brand-600/15";
 
 function borderFor(error?: string) {
   return error ? "border-red-400" : "border-line";
@@ -36,7 +36,7 @@ export function Input({ label, error, prefix, className = "", ...props }: InputP
       </label>
       <div className="flex gap-2">
         {prefix && (
-          <span className="inline-flex min-h-11 items-center rounded-2xl bg-canvas-2 px-3 text-base text-soft shadow-cut-sm">
+          <span className="inline-flex min-h-11 items-center rounded-2xl border border-line bg-surface/50 px-3 text-base text-soft shadow-sm">
             {prefix}
           </span>
         )}
@@ -133,7 +133,7 @@ export function Toggle({ label, hint, checked, onChange, disabled = false }: Tog
       />
       <span
         aria-hidden="true"
-        className="relative h-7 w-12 shrink-0 rounded-lg bg-ink/20 shadow-cut-sm transition-colors duration-200 peer-checked:bg-success peer-focus-visible:ring-4 peer-focus-visible:ring-brand-600/25 peer-disabled:opacity-50 after:absolute after:top-0.5 after:left-0.5 after:h-6 after:w-6 after:rounded-md after:bg-white after:shadow-[2px_2px_0_rgb(43_42_51/0.25)] after:transition-transform after:duration-200 peer-checked:after:translate-x-5"
+        className="relative h-7 w-12 shrink-0 rounded-full bg-ink/20 transition-colors duration-200 peer-checked:bg-brand-600 peer-focus-visible:ring-4 peer-focus-visible:ring-brand-600/25 peer-disabled:opacity-50 after:absolute after:top-0.5 after:left-0.5 after:h-6 after:w-6 after:rounded-full after:bg-white after:shadow after:transition-transform after:duration-200 peer-checked:after:translate-x-5"
       />
     </label>
   );

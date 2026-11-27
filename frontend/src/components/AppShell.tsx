@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect, type CSSProperties, type ReactNode } from "react";
+import { useEffect, type ReactNode } from "react";
 import { invalidateAll, useSession } from "@/api";
 import { Avatar } from "@/components/Avatar";
 import { buttonClass } from "@/components/Button";
@@ -30,7 +30,7 @@ export function Logo({ className = "" }: { className?: string }) {
       href="/"
       className={`inline-flex items-center gap-2 text-xl font-extrabold tracking-tight ${className}`}
     >
-      <LogoMark size={32} className="shrink-0 drop-shadow-[2px_3px_0_rgb(43_42_51/0.25)]" />
+      <LogoMark size={32} className="shrink-0 drop-shadow-md" />
       <span className="text-gradient">NokNok</span>
     </Link>
   );
@@ -74,10 +74,10 @@ export function HeaderAccount({ className = "" }: { className?: string }) {
           <Link
             href="/notifications"
             aria-label="Notifications"
-            className={`inline-flex h-11 w-11 items-center justify-center rounded-full shadow-cut-sm transition duration-200 hover:-translate-y-0.5 ${
+            className={`inline-flex h-11 w-11 items-center justify-center rounded-full border transition duration-200 ${
               onAlerts
-                ? "bg-sun text-ink"
-                : "bg-surface text-soft hover:bg-surface-hi hover:text-ink"
+                ? "border-brand-600/40 bg-brand-600/15 text-brand-700"
+                : "border-line bg-surface/60 text-soft hover:bg-surface-hi hover:text-ink"
             }`}
           >
             <span className="relative">
@@ -87,8 +87,10 @@ export function HeaderAccount({ className = "" }: { className?: string }) {
           </Link>
           <Link
             href="/u/me"
-            className={`inline-flex min-h-11 items-center gap-2 rounded-2xl py-1 pr-2 pl-1 text-sm font-bold shadow-cut-sm transition duration-200 hover:-translate-y-0.5 ${
-              onProfile ? "bg-sun text-ink" : "bg-surface text-ink hover:bg-surface-hi"
+            className={`inline-flex min-h-11 items-center gap-2 rounded-full border py-1 pr-2 pl-1 text-sm font-semibold transition duration-200 ${
+              onProfile
+                ? "border-brand-600/40 bg-brand-600/15 text-ink"
+                : "border-line bg-surface/60 text-ink hover:bg-surface-hi"
             }`}
           >
             <Avatar user={user} size="md" className="h-8 w-8 text-xs" />
@@ -119,11 +121,8 @@ export function AppShell({ children }: { children: ReactNode }) {
   const loaded = session !== undefined;
   const loggedOut = loaded && !user;
   // Only a known signed-in user gets the sidebar, so it never flashes while
-  // the session loads or for visitors. Verifying a code refreshes the session
-  // before the login page has navigated away, so the auth pages stay
-  // sidebar-free until the next page arrives.
-  const onAuthPage = pathname.startsWith("/login") || pathname.startsWith("/register");
-  const showSidebar = loaded && user !== null && !onAuthPage;
+  // the session loads or for visitors.
+  const showSidebar = loaded && user !== null;
   const sidebarClass = showSidebar ? SIDEBAR_CLASS : "";
 
   // The server sends reminders and review prompts on its own clock; refetch
@@ -164,10 +163,10 @@ export function AppShell({ children }: { children: ReactNode }) {
   };
 
   const sideLinkClass = (active: boolean) =>
-    `flex min-h-12 items-center gap-3 rounded-2xl px-4 text-[15px] font-bold shadow-cut-sm transition duration-200 ${
+    `flex min-h-12 items-center gap-3 rounded-2xl px-4 text-[15px] font-semibold transition duration-200 ${
       active
-        ? "bg-sun text-ink tilt-l"
-        : "bg-canvas text-soft hover:-translate-y-0.5 hover:bg-surface hover:text-ink"
+        ? "bg-brand-600/15 text-ink shadow-[inset_0_0_0_1px_rgb(127_79_240/0.35)]"
+        : "text-soft hover:bg-surface-hi/70 hover:text-ink"
     }`;
   const sideIconClass = (active: boolean) =>
     `h-5 w-5 ${active ? "text-brand-700" : "text-muted"}`;
@@ -178,16 +177,12 @@ export function AppShell({ children }: { children: ReactNode }) {
     }`;
 
   return (
-    <div
-      className="flex min-h-dvh flex-col"
-      style={{ "--shell-left": showSidebar ? "16rem" : "0px" } as CSSProperties}
-    >
+    <div className="flex min-h-dvh flex-col">
       {/* ---------- Desktop: left sidebar ---------- */}
       {showSidebar && (
         <aside
           aria-label="Primary"
-          style={{ viewTransitionName: "site-sidebar" }}
-          className="fixed inset-y-0 left-0 z-45 hidden w-64 flex-col bg-kraft px-4 pt-5 pb-6 shadow-cut md:flex"
+          className="fixed inset-y-0 left-0 z-45 hidden w-64 flex-col border-r border-line bg-canvas-2/80 px-4 pt-5 pb-6 backdrop-blur-xl md:flex"
         >
           <Logo className="px-2 text-2xl" />
           <nav className="mt-8 flex flex-col gap-1">
@@ -235,7 +230,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           <button
             type="button"
             onClick={goSearch}
-            className="flex min-h-11 w-full max-w-md items-center gap-3 rounded-2xl bg-surface px-4 text-left text-sm text-faint shadow-cut-sm transition duration-200 hover:bg-surface-hi"
+            className="flex min-h-11 w-full max-w-md items-center gap-3 rounded-full border border-line bg-surface/60 px-4 text-left text-sm text-faint transition duration-200 hover:border-brand-600/50 hover:bg-surface-hi"
           >
             <SearchIcon className="h-5 w-5 shrink-0" />
             Search people, hangouts, or topics…
@@ -255,12 +250,12 @@ export function AppShell({ children }: { children: ReactNode }) {
         <nav
           aria-label="Primary"
           style={{ viewTransitionName: "tab-bar" }}
-          className="glass fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-40 mx-auto flex max-w-md gap-1 rounded-3xl p-1.5 md:hidden"
+          className="glass fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-40 mx-auto flex max-w-md gap-1 rounded-[1.75rem] p-1.5 md:hidden"
         >
           <Link href="/" className={tabClass(onHome)}>
             <span
               className={`inline-flex h-7 w-7 items-center justify-center rounded-full text-sm font-black ${
-                onHome ? "bg-brand-600 text-white" : "bg-sun text-ink"
+                onHome ? "bg-brand-600 text-white" : "bg-ink text-canvas"
               }`}
               aria-hidden="true"
             >
@@ -269,7 +264,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             Home
           </Link>
           <Link href="/host" className={tabClass(onHost)}>
-            <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-brand-600 text-white shadow-cut-sm tilt-r">
+            <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-brand-600 text-white shadow-lg shadow-brand-600/40">
               <PlusIcon className="h-5 w-5" />
             </span>
             Host
@@ -281,13 +276,9 @@ export function AppShell({ children }: { children: ReactNode }) {
             </span>
             Alerts
           </Link>
-          <Link href="/u/me" className={tabClass(onProfile)}>
+          <Link href="/u/me" className={tabClass(onProfile || onSettings)}>
             <UserIcon className="h-6 w-6" />
             Profile
-          </Link>
-          <Link href="/settings" className={tabClass(onSettings)}>
-            <SettingsIcon className="h-6 w-6" />
-            Settings
           </Link>
         </nav>
       )}

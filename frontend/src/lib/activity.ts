@@ -3,53 +3,53 @@ import type { Activity, Category, City } from "@/lib/types";
 
 export const CATEGORY_META: Record<
   Category,
-  { label: string; emoji: string; gradient: string } // gradient: a flat paper colour class
+  { label: string; emoji: string; gradient: string }
 > = {
   sports: {
     label: "Sports",
     emoji: "⚽",
-    gradient: "bg-mint",
+    gradient: "from-emerald-500 to-teal-600",
   },
   social: {
     label: "Social",
     emoji: "🎉",
-    gradient: "bg-rose",
+    gradient: "from-fuchsia-500 to-violet-600",
   },
   outdoors: {
     label: "Outdoors",
     emoji: "🌲",
-    gradient: "bg-forest",
+    gradient: "from-sky-500 to-blue-600",
   },
   games: {
     label: "Games",
     emoji: "🎲",
-    gradient: "bg-coral",
+    gradient: "from-amber-400 to-orange-500",
   },
-  food: { label: "Food", emoji: "🍽️", gradient: "bg-sun" },
+  food: { label: "Food", emoji: "🍽️", gradient: "from-pink-500 to-rose-500" },
   creative: {
     label: "Creative",
     emoji: "🎨",
-    gradient: "bg-sky",
+    gradient: "from-rose-400 to-orange-400",
   },
   fitness: {
     label: "Fitness",
     emoji: "💪",
-    gradient: "bg-coral",
+    gradient: "from-orange-500 to-red-500",
   },
   music: {
     label: "Music",
     emoji: "🎵",
-    gradient: "bg-brand-600",
+    gradient: "from-violet-500 to-indigo-600",
   },
   entertainment: {
     label: "Entertainment",
     emoji: "🎬",
-    gradient: "bg-sky",
+    gradient: "from-indigo-500 to-purple-600",
   },
   event: {
     label: "Event",
     emoji: "🎊",
-    gradient: "bg-rose",
+    gradient: "from-pink-500 to-fuchsia-600",
   },
 };
 

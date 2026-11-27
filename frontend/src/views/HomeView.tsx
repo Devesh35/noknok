@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { CategoryIcon } from "@/components/CategoryIcon";
 import { useSearchParams } from "next/navigation";
 import {
   Suspense,
@@ -12,7 +11,12 @@ import {
   ViewTransition,
   type RefObject,
 } from "react";
-import { useActivities, useMe, usePeople, useSession } from "@/api";
+import {
+  useActivities,
+  useMe,
+  usePeople,
+  useSession,
+} from "@/api";
 import {
   FOCUS_SEARCH_EVENT,
   HeaderAccount,
@@ -51,20 +55,13 @@ import { GRID, HomeSections, SearchResults } from "@/views/HomeRows";
 const SEARCH_DEBOUNCE_MS = 250;
 const SEARCH_MAX = 80; // activityListQuery.q in src/lib/schemas.ts
 
-// Evening starts when the greeting does, so the sky and the words agree.
-const EVENING_HOUR = 17;
-
 function greeting(): string {
   const hour = new Date(now()).getHours();
   return hour < 12
     ? "Good morning"
-    : hour < EVENING_HOUR
+    : hour < 17
       ? "Good afternoon"
       : "Good evening";
-}
-
-function isDaytime(): boolean {
-  return new Date(now()).getHours() < EVENING_HOUR;
 }
 
 // Focuses the search box when arriving via the header search (/?search=1).
@@ -90,47 +87,34 @@ function useDebounced(value: string): string {
   return debounced;
 }
 
-// Sky behind the greeting, cut from paper: flat colour layers, a sun or moon
-// disc with a hard shadow, and paper stars at night. No image request.
+// Night sky behind the greeting: gradient, stars, a moon and a ridge line,
+// all CSS so it costs no image request.
 function HeroArt() {
-  const day = isDaytime();
   return (
     <div
       aria-hidden="true"
-      className="absolute inset-0 overflow-hidden rounded-3xl"
+      className="absolute inset-0 overflow-hidden rounded-[2rem]"
     >
-      {day ? (
-        <>
-          {/* Two sheets of violet paper, the lighter one torn across the top. */}
-          <div className="absolute inset-0 bg-[#4a3cc4]" />
-          <div className="absolute inset-0 bg-brand-600 [clip-path:polygon(0_0,100%_0,100%_40%,0_70%)]" />
-          {/* Sun: a flat yellow disc with a hard shadow. */}
-          <span className="absolute top-5 right-3 h-14 w-14 rounded-full bg-sun shadow-cut md:top-5 md:right-[7%] md:h-28 md:w-28" />
-        </>
-      ) : (
-        <>
-          <div className="absolute inset-0 bg-[#2b1f7a]" />
-          <div className="absolute inset-0 bg-[#3a2a8f] [clip-path:polygon(0_0,100%_0,100%_40%,0_70%)]" />
-          {/* Crescent: a cream disc with a sky-coloured disc laid over it. */}
-          <span className="absolute top-5 right-3 h-14 w-14 rounded-full bg-canvas shadow-cut md:top-5 md:right-[7%] md:h-28 md:w-28" />
-          <span className="absolute top-3 right-6 h-14 w-14 rounded-full bg-[#3a2a8f] md:top-1 md:right-[9%] md:h-28 md:w-28" />
-        </>
-      )}
-      {!day &&
-        [
-          ["58%", "18%"],
-          ["66%", "52%"],
-          ["74%", "30%"],
-          ["84%", "70%"],
-          ["50%", "66%"],
-          ["90%", "12%"],
-        ].map(([left, top], i) => (
-          <span
-            key={i}
-            className="absolute h-2.5 w-2.5 bg-sun animate-float [clip-path:polygon(50%_0,61%_35%,98%_35%,68%_57%,79%_91%,50%_70%,21%_91%,32%_57%,2%_35%,39%_35%)]"
-            style={{ left, top, animationDelay: `${i * 0.7}s` }}
-          />
-        ))}
+      <div className="absolute inset-0 bg-linear-to-br from-[#2a1d6b] via-[#4a2a9a] to-[#1b1540]" />
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgb(255_255_255/0.08)_0,transparent_35%),radial-gradient(circle_at_70%_10%,rgb(255_255_255/0.06)_0,transparent_30%)]" />
+      {/* Crescent: one disc, lit by an inset shadow from its lower-left,
+          with a soft glow behind it. */}
+      <span className="absolute top-5 right-3 h-14 w-14 rounded-full bg-violet-200/60 blur-[10px] md:top-5 md:right-[7%] md:h-28 md:w-28 md:bg-violet-200/80 md:shadow-[0_0_50px_14px_rgb(196_181_253/0.3)] md:blur-[14px]" />
+      <span className="absolute top-5 right-3 h-14 w-14 rounded-full shadow-[inset_-15px_-4px_0_0_rgb(243_232_255)] md:top-5 md:right-[7%] md:h-28 md:w-28 md:shadow-[inset_-30px_-8px_0_0_rgb(243_232_255)]" />
+      {[
+        ["58%", "18%"],
+        ["66%", "52%"],
+        ["74%", "30%"],
+        ["84%", "70%"],
+        ["50%", "66%"],
+        ["90%", "12%"],
+      ].map(([left, top], i) => (
+        <span
+          key={i}
+          className="absolute h-1 w-1 rounded-full bg-white/80 animate-float"
+          style={{ left, top, animationDelay: `${i * 0.7}s` }}
+        />
+      ))}
       <svg
         viewBox="0 0 1200 200"
         preserveAspectRatio="none"
@@ -138,11 +122,11 @@ function HeroArt() {
       >
         <path
           d="M0 200V120C120 90 220 60 340 80S560 150 700 110 900 20 1040 60 1200 110 1200 110V200z"
-          fill="#1d1456"
+          fill="rgb(16 12 40 / 0.9)"
         />
         <path
           d="M0 200V160C180 140 300 120 460 140S760 190 920 150 1200 150 1200 150V200z"
-          fill="#140e3d"
+          fill="rgb(9 10 18 / 0.95)"
         />
       </svg>
     </div>
@@ -250,7 +234,7 @@ export function HomeView() {
             })
           }
         >
-          <CategoryIcon category={category} className="h-4 w-4" />
+          <span aria-hidden="true">{CATEGORY_META[category].emoji}</span>
           {CATEGORY_META[category].label}
         </Chip>
       ))}
@@ -273,9 +257,9 @@ export function HomeView() {
         onChange={(event) => setQuery(event.target.value)}
         placeholder="Search plans, places, people…"
         aria-label="Search plans, places and people"
-        className="min-h-11 w-full rounded-2xl bg-surface pr-16 pl-11 text-base shadow-cut-sm outline-none transition duration-200 placeholder:text-faint focus:bg-surface-hi focus:ring-4 focus:ring-brand-600/25 max-md:pr-12"
+        className="min-h-11 w-full rounded-full border border-line bg-surface/60 pr-16 pl-11 text-base shadow-sm outline-none transition duration-200 placeholder:text-faint focus:border-brand-600 focus:bg-surface-hi focus:ring-4 focus:ring-brand-600/15 max-md:pr-12"
       />
-      <kbd className="pointer-events-none absolute top-1/2 right-3 hidden -translate-y-1/2 rounded-md bg-canvas-2 px-1.5 py-0.5 font-sans text-[11px] font-semibold text-soft md:block">
+      <kbd className="pointer-events-none absolute top-1/2 right-3 hidden -translate-y-1/2 rounded-md border border-line bg-canvas-2 px-1.5 py-0.5 font-sans text-[11px] text-soft md:block">
         Ctrl K
       </kbd>
       <button
@@ -424,19 +408,19 @@ export function HomeView() {
       <div className="px-4 py-4 md:px-8 md:py-6 xl:grid xl:grid-cols-[minmax(0,1fr)_20rem] xl:gap-6">
         <div className="min-w-0 space-y-6">
           {/* Hero */}
-          <section className="relative isolate overflow-hidden rounded-3xl px-5 py-6 md:px-8 md:py-8">
+          <section className="relative isolate overflow-hidden rounded-[2rem] px-5 py-6 md:px-8 md:py-8">
             <HeroArt />
-            {/* Right padding keeps the heading clear of the sun or moon on narrow screens */}
+            {/* Right padding keeps the heading clear of the moon on narrow screens */}
             <div className="relative pr-16 md:pr-0">
               {user && (
-                <p className="inline-block bg-sun px-2.5 py-1 text-sm font-bold text-ink shadow-cut-sm tilt-l">
+                <p className="text-sm font-medium text-violet-200">
                   {greeting()}, {user.name.split(" ")[0]} 👋
                 </p>
               )}
-              <h1 className="mt-3 text-3xl font-extrabold tracking-tight text-white [text-shadow:3px_3px_0_#2b1f7a] md:text-4xl">
+              <h1 className="mt-1 text-3xl font-extrabold tracking-tight text-white md:text-4xl">
                 What are you up for?
               </h1>
-              <p className="mt-2 text-base font-semibold text-violet-100">
+              <p className="mt-1 text-base text-violet-200/90">
                 Discover and join hangouts around you
               </p>
               <div className="mt-5 hidden items-center gap-3 md:flex">

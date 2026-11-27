@@ -6,44 +6,23 @@
 
 @theme static {
   /* ---- Colour scheme. Change the palette here. ---- */
-  /* Paper cutout: cream table, white card stock, violet and sun-yellow paper.
-     Depth comes from hard offset shadows (shadow-cut), never from blur. */
-  --color-canvas: #f6efe0; /* main background: cream card */
-  --color-canvas-2: #efe5d0; /* secondary background: bars and sheets */
-  --color-surface: #ffffff; /* cards, inputs: white stock */
-  --color-surface-hi: #fffaf0; /* card hover */
-  --color-line: #e3d8c0; /* borders (paper edges mostly rely on shadows) */
-  --color-brand-600: #6d5cff; /* primary: fills, focus rings (white text on it: 4.6:1) */
-  --color-brand-500: #8878ff; /* primary hover */
-  --color-brand-700: #4a3cc4; /* primary as text and links (darkened for cream) */
-  /* Card stock from the paper cutout mockups (docs/papercut-*.html). */
-  --color-sun: #ffd166; /* selected chips, highlights */
-  --color-kraft: #d9b98a; /* kraft paper: sidebar, section labels */
-  --color-mint: #7fd3a6;
-  --color-forest: #3f9d6c; /* the darker hill behind the mint one */
-  --color-coral: #ff8a65;
-  --color-sky: #7cc4ff;
-  --color-rose: #f78da7;
-  --color-accent: #ff8a65; /* secondary accent: coral */
-  --color-success: #2e9d60; /* success / open: mint, darkened for text */
-  --color-warning: #c2410c;
-  --color-location: #ff8a65; /* places, distances, map pins: coral */
-  --color-ink: #2b2a33; /* main text */
-  --color-body: #2b2a33; /* paragraphs: main text */
-  --color-soft: #5f5a6b; /* secondary text */
-  --color-muted: #6f6a7c; /* captions: secondary text */
-  --color-faint: #9a93a8; /* muted text: placeholders only */
-
-  /* Scissor-cut paper sits a few pixels above the sheet below it. */
-  --shadow-cut: 3px 4px 0 rgb(43 42 51 / 0.22), 7px 9px 0 rgb(43 42 51 / 0.1);
-  --shadow-cut-sm: 2px 3px 0 rgb(43 42 51 / 0.22), 4px 6px 0 rgb(43 42 51 / 0.1);
-  --shadow-cut-brand: 3px 4px 0 #4a3cc4, 7px 9px 0 rgb(43 42 51 / 0.14);
-
-  /* Paper corners are barely rounded. */
-  --radius-xl: 0.375rem;
-  --radius-2xl: 0.5rem;
-  --radius-3xl: 0.625rem;
-  --radius-4xl: 0.75rem;
+  --color-canvas: #090a12; /* main background: near-black navy */
+  --color-canvas-2: #10111c; /* secondary background: bars and sheets */
+  --color-surface: #161625; /* cards, inputs */
+  --color-surface-hi: #1d1c30; /* card hover */
+  --color-line: #29283d; /* borders */
+  --color-brand-600: #7f4ff0; /* primary: fills, borders, focus rings (white text on it: 4.9:1) */
+  --color-brand-500: #a855f7; /* primary hover */
+  --color-brand-700: #c4b5fd; /* primary as text and links (lightened to stay readable) */
+  --color-accent: #22d3ee; /* secondary accent: cyan */
+  --color-success: #22c55e; /* success / open */
+  --color-warning: #f59e0b;
+  --color-location: #fb7185; /* places, distances, map pins */
+  --color-ink: #f5f3ff; /* main text */
+  --color-body: #f5f3ff; /* paragraphs: main text */
+  --color-soft: #a5a3b5; /* secondary text */
+  --color-muted: #a5a3b5; /* captions: secondary text */
+  --color-faint: #6f6d80; /* muted text: placeholders only (too dim for reading) */
 
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -57,7 +36,7 @@
 }
 
 html {
-  color-scheme: light; /* native pickers, scrollbars and checkboxes follow */
+  color-scheme: dark; /* native pickers, scrollbars and checkboxes follow */
 }
 
 body {
@@ -68,30 +47,26 @@ body {
 
 /* ---------- Surfaces ---------- */
 
-/* Cream paper for bars, sheets and floating controls (the names are kept so
-   call sites need no change). */
+/* Frosted glass for bars, sheets and floating controls. */
 @utility glass {
-  background: var(--color-canvas-2);
-  box-shadow: var(--shadow-cut);
+  background: rgb(16 17 28 / 0.72);
+  backdrop-filter: blur(20px) saturate(1.6);
+  border: 1px solid var(--color-line);
+  box-shadow: 0 8px 32px rgb(0 0 0 / 0.35);
 }
 
-/* A white card cut from stock, safe to repeat in long lists. */
+/* Translucent card without the blur cost, safe to repeat in long lists. */
 @utility glass-card {
   background: var(--color-surface);
-  box-shadow: var(--shadow-cut);
+  border: 1px solid var(--color-line);
+  box-shadow: 0 4px 24px rgb(0 0 0 / 0.3);
 }
 
-/* Flat ink on paper: no gradients in a cutout. */
 @utility text-gradient {
-  color: var(--color-brand-700);
-}
-
-/* Slight scissor tilt for pieces laid on the table. */
-@utility tilt-l {
-  rotate: -1deg;
-}
-@utility tilt-r {
-  rotate: 1deg;
+  background: linear-gradient(100deg, var(--color-brand-500), var(--color-accent));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 .no-scrollbar {
@@ -105,15 +80,6 @@ body {
 /* Entrance animations fill backwards only: once finished they leave no
    transform or opacity behind, so they never trap a dropdown in a stacking
    context. */
-
-/* Cards in a row or grid lie on the table at slightly different angles.
-   `rotate` is its own property, so hover translates still apply. */
-.stagger-fade > :nth-child(odd) {
-  rotate: -0.6deg;
-}
-.stagger-fade > :nth-child(even) {
-  rotate: 0.5deg;
-}
 
 /* Children fade up one after another. For rows and grids of cards use
    .stagger-fade: no vertical movement, so neighbours never look misaligned. */
@@ -139,14 +105,14 @@ body {
 .shimmer {
   position: relative;
   overflow: hidden;
-  background: rgb(43 42 51 / 0.07);
+  background: rgb(255 255 255 / 0.07);
 }
 
 .shimmer::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(100deg, transparent 20%, rgb(255 255 255 / 0.6) 50%, transparent 80%);
+  background: linear-gradient(100deg, transparent 20%, rgb(255 255 255 / 0.1) 50%, transparent 80%);
   animation: shimmer 1.5s linear infinite;
 }
 
@@ -213,15 +179,10 @@ body {
   pointer-events: none;
 }
 
-/* Persistent chrome stays above sliding page content. The header spans the
-   full width under the sidebar, so the sidebar sits one layer higher or its
-   logo vanishes behind the header snapshot mid-transition. */
+/* Persistent chrome stays above sliding page content. */
 ::view-transition-group(site-header),
 ::view-transition-group(tab-bar) {
   z-index: 100;
-}
-::view-transition-group(site-sidebar) {
-  z-index: 101;
 }
 
 /* Card cover morphing into the Party hero and back. */
@@ -320,11 +281,10 @@ body {
   width: 40px;
   align-items: center;
   justify-content: center;
-  border-radius: 6px;
+  border-radius: 9999px;
   border: 2px solid #fff;
   background: var(--color-brand-600);
   font-size: 20px;
-  rotate: -4deg;
-  box-shadow: var(--shadow-cut-sm);
+  box-shadow: 0 6px 16px rgb(76 29 149 / 0.35);
   cursor: pointer;
 }

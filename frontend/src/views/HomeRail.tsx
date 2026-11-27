@@ -25,29 +25,27 @@ const LONG_DATE = new Intl.DateTimeFormat("en-IN", {
 const MAX_PLANS = 3;
 const MAX_PEOPLE = 4;
 
-const CARD = "glass-card rounded-3xl p-5";
+const CARD = "glass-card rounded-[1.75rem] p-5";
 const CARD_TITLE = "text-lg font-extrabold text-ink";
 const VIEW_ALL = "text-sm font-semibold text-brand-700 hover:underline";
 
 // Invitation to host, above the calendar in the right rail.
 export function HostCard() {
   return (
-    <section className="relative overflow-hidden rounded-3xl bg-brand-600 p-5 text-center shadow-cut tilt-r">
-      <span
-        className="relative inline-flex h-14 w-14 items-center justify-center bg-sun text-3xl shadow-cut-sm tilt-l [clip-path:polygon(50%_0,100%_25%,100%_75%,50%_100%,0_75%,0_25%)]"
-        aria-hidden="true"
-      >
+    <section className="relative overflow-hidden rounded-[1.75rem] border border-brand-600/30 bg-linear-to-b from-brand-600/20 to-surface p-5 text-center">
+      <span className="pointer-events-none absolute -top-10 left-1/2 h-28 w-28 -translate-x-1/2 rounded-full bg-brand-500/30 blur-2xl" />
+      <span className="relative block text-3xl drop-shadow" aria-hidden="true">
         👑
       </span>
-      <p className="relative mt-3 text-base font-extrabold text-white">
+      <p className="relative mt-2 text-base font-bold text-ink">
         Host your first hangout
       </p>
-      <p className="relative mt-1 text-xs text-violet-100">
+      <p className="relative mt-1 text-xs text-soft">
         Bring people together around what you love.
       </p>
       <Link
         href="/host"
-        className={buttonClass("sun", "relative mt-4 w-full")}
+        className={buttonClass("primary", "relative mt-4 w-full")}
       >
         Host something
         <ArrowLeftIcon className="h-4 w-4 rotate-180" />
