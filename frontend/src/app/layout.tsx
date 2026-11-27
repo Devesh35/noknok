@@ -15,14 +15,13 @@ export const metadata: Metadata = {
   description:
     "Discover and join parties, sports, treks and events around Ulhasnagar, Ambernath, Vitthalwadi and Kalyan.",
   appleWebApp: { capable: true, title: "NokNok" },
-  // Setting `icons` here replaces the automatic link to app/icon.svg, so the
-  // favicon has to be listed too. The PNG is for browsers that skip SVG icons.
+  // Brand artwork lives in public/brand; see LogoMark.
   icons: {
     icon: [
-      { url: "/icon.svg", type: "image/svg+xml" },
-      { url: "/icons/32", sizes: "32x32", type: "image/png" },
+      { url: "/brand/icon-32.png", sizes: "32x32", type: "image/png" },
+      { url: "/brand/icon-192.png", sizes: "192x192", type: "image/png" },
     ],
-    apple: "/icons/180",
+    apple: "/brand/apple-touch-icon.png",
   },
 };
 
