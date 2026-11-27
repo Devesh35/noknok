@@ -207,3 +207,27 @@ const imageSchema = new Schema<ImageDoc>(
 );
 imageSchema.index({ userId: 1 });
 export const ImageModel = model<ImageDoc>("Image", imageSchema);
+
+// ---------- waitlist (pre-launch sign-ups) ----------
+
+export interface WaitlistDoc {
+  _id: string;
+  name: string;
+  phone: string; // 10 digits, India
+  email?: string;
+  createdAt: Date;
+  updatedAt: Date;
+}
+
+const waitlistSchema = new Schema<WaitlistDoc>(
+  {
+    _id: { type: String, required: true },
+    name: { type: String, required: true },
+    phone: { type: String, required: true },
+    email: String,
+  },
+  opts,
+);
+// One row per number: signing up twice just refreshes the name and email.
+waitlistSchema.index({ phone: 1 }, { unique: true });
+export const WaitlistModel = model<WaitlistDoc>("Waitlist", waitlistSchema);

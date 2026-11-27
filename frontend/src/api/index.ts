@@ -11,3 +11,4 @@ export * from "@/api/dev";
 export { uploadImage } from "@/api/images";
 export * from "@/api/geo";
 export { payAndJoin, PaymentError } from "@/api/payments";
+export * from "@/api/waitlist";

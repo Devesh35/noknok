@@ -146,6 +146,7 @@ export function AppShell({ children }: { children: ReactNode }) {
     pathname.startsWith("/party/") ||
     pathname.startsWith("/login") ||
     pathname.startsWith("/register") ||
+    pathname.startsWith("/waitlist") ||
     pathname === "/host/new" ||
     pathname === "/host/quick" ||
     /^\/host\/[^/]+\/edit$/.test(pathname)

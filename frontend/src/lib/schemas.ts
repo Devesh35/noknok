@@ -33,6 +33,14 @@ export const registerInput = z.object({
 });
 export type RegisterInput = z.infer<typeof registerInput>;
 
+// Pre-launch waitlist: name and phone are required, email is optional.
+export const waitlistInput = z.object({
+  name: z.string().trim().min(1, "Enter your name").max(60),
+  phone: phoneSchema,
+  email: z.union([z.literal(""), z.email("Enter a valid email").max(120)]).optional(),
+});
+export type WaitlistInput = z.infer<typeof waitlistInput>;
+
 export const HANDLE_PATTERN = /^[a-z0-9_]{3,20}$/;
 
 export const profilePatch = z
